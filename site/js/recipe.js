@@ -1,5 +1,5 @@
 // One step per screen. Step total+1 is the "Cheers" screen. Arrow keys move between steps.
-import { h, icon, glass } from './dom.js';
+import { h, icon, glass, onKeys } from './dom.js';
 import { t, getLang, fill, words } from './i18n.js';
 
 export function renderStep(root, d, n, ctx) {
@@ -27,9 +27,9 @@ export function renderStep(root, d, n, ctx) {
         h('a', { class: 'cta alt', href: url(n - 1) }, t('back')),
         h('a', { class: 'cta', href: url(n + 1) }, n === total ? t('cheers') : t('next'))));
   }
-  document.onkeydown = e => {
+  onKeys(e => {
     if (e.key === 'ArrowRight' && n <= total) location.hash = url(n + 1);
     else if (e.key === 'ArrowLeft') location.hash = url(n - 1);
     else if (e.key === 'Escape') location.hash = `#/d/${d.id}`;
-  };
+  });
 }

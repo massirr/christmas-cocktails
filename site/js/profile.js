@@ -1,5 +1,5 @@
 // A drink's profile: photo (or line glass), what's in it in cups, tools, and the way into the recipe.
-import { h, icon, glass } from './dom.js';
+import { h, icon, glass, onKeys } from './dom.js';
 import { t, getLang, cups, words } from './i18n.js';
 import { chips } from './deck.js';
 
@@ -17,7 +17,7 @@ export function photo(d) {
     h('img', { src: src(480), srcset: `${src(480)} 480w, ${src(960)} 960w`, sizes: '(min-width: 560px) 480px, 100vw',
       alt: d.name[getLang()], width: 480, height: 360, loading: 'lazy', decoding: 'async' }),
     h('figcaption', {}, `${t('photo')}: `, h('a', { href: p.source, target: '_blank', rel: 'noopener' }, p.author || 'Wikimedia Commons'),
-      ', ', p.licenceUrl ? h('a', { href: p.licenceUrl, target: '_blank', rel: 'noopener' }, p.licence) : p.licence));
+      ', ', p.licenceUrl ? h('a', { href: p.licenceUrl, target: '_blank', rel: 'noopener' }, p.licence) : p.licence, ` (${t('cropped')})`));
 }
 
 export function renderProfile(root, d, ctx) {
@@ -42,5 +42,5 @@ export function renderProfile(root, d, ctx) {
       h('a', { class: 'cta', href: `#/d/${d.id}/1` }, t('letsMake')),
       d.iba && h('a', { class: 'link', href: `https://iba-world.com/iba-cocktail/${d.iba}/`, target: '_blank', rel: 'noopener' },
         icon('out'), t('ibaLink')))));
-  document.onkeydown = e => { if (e.key === 'Escape') location.hash = ctx.backTo(); };
+  onKeys(e => { if (e.key === 'Escape') location.hash = ctx.backTo(); });
 }

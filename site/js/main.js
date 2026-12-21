@@ -38,7 +38,10 @@ const ctx = {
   get state() { return state; },
   ingName: key => ingredients[key]?.[getLang()] ?? key,
   isLiked: id => state.swipes.some(x => x.id === id && x.like),
-  toggleLike: id => set(ctx.isLiked(id) ? unswipe(state, id) : swipe(state, id, true)),
+  toggleLike: id => {
+    set(ctx.isLiked(id) ? unswipe(state, id) : swipe(state, id, true));
+    view.querySelector('[aria-pressed], .step.done .cta')?.focus(); // keep keyboard focus after the redraw
+  },
   backTo: () => lastList,
 };
 let lastList = '#/'; // where "close" on a profile goes: the deck, Matches or All (with its search)

@@ -9,7 +9,7 @@
 .hero.photo { position: relative; display: block; background: var(--ink); }
 .hero.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hero figcaption {
-  position: absolute; left: 8px; right: 8px; bottom: 8px; font-size: 11px; line-height: 1.3; color: var(--white);
+  position: absolute; left: 8px; right: 8px; bottom: 8px; font-size: 12px; line-height: 1.4; color: var(--white);
   background: rgb(42 20 56 / .72); border-radius: 8px; padding: 3px 8px;
 }
 .hero figcaption a { color: var(--white); }
