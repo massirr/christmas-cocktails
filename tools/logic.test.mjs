@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { pickLang, cups, pours, tokens, lines, tidy, setStrings, t, unit } from '../site/js/i18n.js';
 import { load, swipe, unswipe, undo, secondChance, liked, passed, remaining } from '../site/js/store.js';
 import { parse } from '../site/js/router.js';
+import { place } from '../site/js/trees.js';
 
 const J = { small: 25, big: 50 };
 const W = { big: 'big cup', small: 'small cup', half: '½', spoon: 'bar spoon' };
@@ -111,5 +112,16 @@ test('a unit with n = 1 is singular in every language', () => {
       assert.equal(unit(u, 1), ui[lang][`unit.${u}.1`]);
       assert.equal(unit(u, 2), ui[lang]['unit.' + u].replace('{n}', 2));
     }
+  }
+});
+
+test('background trees: scroll moves them slower than the page, and they loop top to bottom', () => {
+  const f = { x: 0.5, y: 0.5, v: 20, k: 0.3, a: 10, w: 1, p: 0, r: 10, wr: 0.5 };
+  const at = (t, scroll) => place(f, t, scroll, 390, 844);
+  assert.equal(Math.round(at(0, 0).y - at(0, 100).y), 30); // page moves 100px, a k=0.3 tree moves 30px
+  for (let t = 0; t < 300; t += 7) for (const scroll of [0, 450, 5000]) {
+    const { y, r } = at(t, scroll);
+    assert.ok(y >= -50 && y < 844 + 50, `y ${y}`);
+    assert.ok(Math.abs(r) <= 10, 'rocks, never spins');
   }
 });
