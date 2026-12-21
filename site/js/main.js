@@ -6,6 +6,7 @@ import { renderDeck } from './deck.js';
 import { renderProfile } from './profile.js';
 import { renderStep } from './recipe.js';
 import { renderMatches, renderAll } from './lists.js';
+import { renderBar } from './bar.js';
 
 const get = f => fetch(`data/${f}.json`).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
 const data = await Promise.all(['drinks', 'ui', 'ingredients', 'settings'].map(get)).catch(() => null);
@@ -46,14 +47,16 @@ const ctx = {
     view.querySelector('[aria-pressed], .step.done .cta')?.focus(); // keep keyboard focus after the redraw
   },
   backTo: () => lastList,
+  prev: () => prevHash,
 };
 let lastList = '#/'; // where "close" on a profile goes: the deck, Matches or All (with its search)
+let prevHash = '#/', curHash = location.hash; // where "back" on the bar set goes: the screen that linked to it
 
 function render() {
   const r = parse(location.hash);
   const d = r.id && byId[r.id];
-  const tab = r.view === 'matches' || r.view === 'all' ? r.view : 'deck';
-  for (const a of document.querySelectorAll('[data-tab]')) a.toggleAttribute('aria-current', a.dataset.tab === tab);
+  const tab = ['deck', 'matches', 'all'].includes(r.view) ? r.view : null; // drink, step and bar pages sit outside the tabs
+  for (const a of document.querySelectorAll('[data-tab]')) a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   document.getElementById('count').textContent = liked(state).length || '';
   view.replaceChildren();
   document.onkeydown = null;
@@ -61,6 +64,7 @@ function render() {
   if (r.id && !d) return void (location.hash = '#/'); // a shared link to a drink that no longer exists
   if (r.view === 'drink') return renderProfile(view, d, ctx);
   if (r.view === 'step') return renderStep(view, d, r.n, ctx);
+  if (r.view === 'bar') return renderBar(view, ctx);
   lastList = location.hash || '#/';
   if (r.view === 'matches') return renderMatches(view, ctx);
   if (r.view === 'all') return renderAll(view, r.q, ctx);
@@ -75,5 +79,8 @@ function render() {
 }
 
 langSelect.addEventListener('change', () => setLang(langSelect.value));
-addEventListener('hashchange', () => { render(); scrollTo(0, 0); view.focus({ preventScroll: true }); });
+addEventListener('hashchange', () => {
+  if (location.hash !== curHash) { prevHash = curHash.startsWith('#/bar') ? prevHash : curHash || '#/'; curHash = location.hash; }
+  render(); scrollTo(0, 0); view.focus({ preventScroll: true });
+});
 setLang(pickLang(state.lang, navigator.languages?.length ? navigator.languages : [navigator.language || 'en']));
