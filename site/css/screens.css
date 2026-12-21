@@ -46,3 +46,31 @@
 .dots li { width: 22px; height: 9px; border: 2px solid var(--ink); border-radius: 9px; background: var(--white); }
 .dots li.on { background: var(--ink); }
 .stepnav { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; margin: 18px 18px 0; }
+
+/* Lists: Matches and All drinks. */
+.list { padding: 6px 18px 0; display: flex; flex-direction: column; gap: 12px; }
+.list h1 { font-size: 34px; }
+.list h2 { font-size: 22px; margin: 14px 0 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+.tile {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px 10px; min-height: 132px;
+  background: var(--bg); border: var(--line); border-radius: 18px; box-shadow: 3px 3px 0 var(--ink);
+  text-decoration: none; text-align: center;
+}
+.tile .glass { width: 56px; }
+.tile .tname { font-weight: 800; font-size: 15px; line-height: 1.2; }
+.tile.passed { opacity: .45; }
+.tile:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.search {
+  display: flex; align-items: center; gap: 8px; padding: 0 14px; border: var(--line); border-radius: 16px;
+  background: var(--white); box-shadow: 3px 3px 0 var(--ink);
+}
+.search input { flex: 1; border: 0; background: none; padding: 12px 0; font-weight: 700; font-size: 17px; min-width: 0; }
+.search input:focus { outline: none; }
+.search:focus-within { outline: 3px solid var(--hot); outline-offset: 3px; }
+.searchhint { margin: -4px 0 0; font-size: 13px; font-weight: 600; opacity: .7; }
+.none { font-weight: 700; margin: 6px 0; }
+.iba { margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 17px; }
+.empty { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 30px 10px; }
+.empty .glass { width: 90px; }
+.empty p { margin: 0; font-weight: 600; }
