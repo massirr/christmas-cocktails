@@ -4,7 +4,7 @@ export function parse(hash) {
   if (a === 'd' && b) return c ? { view: 'step', id: b, n: Math.max(1, parseInt(c, 10) || 1) } : { view: 'drink', id: b };
   if (a === 'matches') return { view: 'matches' };
   if (a === 'all') return { view: 'all', q: '' };
-  if (a === 'search') return { view: 'all', q: decodeURIComponent(b || '') };
+  if (a === 'search') { let q = b || ''; try { q = decodeURIComponent(q); } catch { /* stray % in a typed link */ } return { view: 'all', q }; }
   return { view: 'deck' };
 }
 

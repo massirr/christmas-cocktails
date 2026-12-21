@@ -1,6 +1,6 @@
 # Handover — current state
 
-2026-12-21 · Parts 1–2 done (#2, #3): deck, profile and recipe live on Pages. Next: Part 3 (#4).
+2026-12-21 · Parts 1–3 done (#2–#4): deck, profile, recipe, Matches, All and search live. Next: Part 4 (#5), all drinks.
 
 ## State
 - Design: [`design.md`](design.md) (approved by Koze). Plan: [`plan.md`](plan.md), 5 parts = 5 issues.
