@@ -134,16 +134,16 @@ name (2) or bio (1), any language; sorted by score desc, ties in file order; emp
 ## Part 4: all the drinks (issue: "All the drinks, in three languages")
 
 ### Task 4.1: content pull (`tools/fetch-content.mjs`, local only)
-- [ ] For a list of IBA slugs: fetch the IBA page → ingredients + ml + garnish; fetch the Wikipedia lead image
+- [x] For a list of IBA slugs: fetch the IBA page → ingredients + ml + garnish; fetch the Wikipedia lead image
       + Commons licence/author (extmetadata). Write a draft JSON to the scratchpad; download + `cwebp` photos
       into `site/img/drinks/<id>-480.webp` / `-960.webp`. Skip non-CC licences.
 
 ### Task 4.2+: batches of ~25 drinks
-- [ ] Order: best-known first (Mojito, Margarita, Aperol Spritz, Hugo Spritz, Gin & Tonic, Espresso Martini,
+- [x] Order: best-known first (Mojito, Margarita, Aperol Spritz, Hugo Spritz, Gin & Tonic, Espresso Martini,
       Negroni, Cosmopolitan, Piña Colada, Moscow Mule, Daiquiri, Caipirinha, Paloma, Whiskey Sour, Old
       Fashioned, Cuba Libre, Mimosa, French 75, Tequila Sunrise, Sex on the Beach, Long Island, Bellini,
       Kir, Pornstar Martini, Bramble), then the rest of IBA; a mocktail about every 5th.
-- [ ] Each batch: write en/nl/fr name, bio, steps (tool rules in design.md § Data), `node --test` green, PR,
+- [x] Each batch: write en/nl/fr name, bio, steps (tool rules in design.md § Data), `node --test` green, PR,
       merge. Each batch is live after merge.
 
 ## Part 5: party prep (issue: "QR code and final phone check")

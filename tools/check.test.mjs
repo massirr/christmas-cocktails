@@ -67,3 +67,8 @@ for (const d of drinks) test(`drink ${d.id}`, () => {
     for (const w of [480, 960]) assert.ok(existsSync(new URL(`img/drinks/${d.id}-${w}.webp`, root)), `img ${d.id}-${w}.webp`);
   }
 });
+
+test('mocktails are spread through the deck (never more than 7 cocktails in a row)', () => {
+  const runs = drinks.map(d => d.kind === 'mocktail' ? '|' : '.').join('').split('|');
+  assert.ok(Math.max(...runs.map(r => r.length)) <= 7, runs.join('|'));
+});
