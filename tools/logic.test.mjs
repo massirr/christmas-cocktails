@@ -14,6 +14,7 @@ test('cups: jigger wording', () => {
   assert.equal(cups(15, J, W), '½ small cup (≈15 ml)');
   assert.equal(cups(60, J, W), 'big cup + ½ small cup (≈60 ml)');
   assert.equal(cups(100, J, W), '2× big cup (≈100 ml)');
+  assert.equal(cups(120, J, W), '≈120 ml');
   assert.equal(cups(5, J, W), '1× bar spoon (≈5 ml)');
   assert.equal(cups(10, J, W), '2× bar spoon (≈10 ml)');
 });
