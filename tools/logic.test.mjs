@@ -68,6 +68,7 @@ test('parse routes', () => {
   assert.deepEqual(parse('#/all'), { view: 'all', q: '' });
   assert.deepEqual(parse('#/search/gin%20lime'), { view: 'all', q: 'gin lime' });
   assert.deepEqual(parse('#/zzz'), { view: 'deck' });
+  assert.deepEqual(parse('#/search/100%'), { view: 'all', q: '100%' });
 });
 
 test('load drops swipes with a non-boolean like', () => {

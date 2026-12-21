@@ -5,6 +5,7 @@ import { parse } from './router.js';
 import { renderDeck } from './deck.js';
 import { renderProfile } from './profile.js';
 import { renderStep } from './recipe.js';
+import { renderMatches, renderAll } from './lists.js';
 
 const get = f => fetch(`data/${f}.json`).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
 const data = await Promise.all(['drinks', 'ui', 'ingredients', 'settings'].map(get)).catch(() => null);
@@ -34,7 +35,9 @@ function setLang(l) {
 
 // Shared with every screen module.
 const ctx = {
-  drinks, byId, ingredients, settings,
+  drinks, byId, ingredients, settings, ui,
+  likedIds: () => liked(state),
+  setList: hash => { lastList = hash; },
   get state() { return state; },
   ingName: key => ingredients[key]?.[getLang()] ?? key,
   isLiked: id => state.swipes.some(x => x.id === id && x.like),
@@ -59,7 +62,8 @@ function render() {
   if (r.view === 'drink') return renderProfile(view, d, ctx);
   if (r.view === 'step') return renderStep(view, d, r.n, ctx);
   lastList = location.hash || '#/';
-  // ponytail: Matches and All arrive in Part 3; until then they show the deck.
+  if (r.view === 'matches') return renderMatches(view, ctx);
+  if (r.view === 'all') return renderAll(view, r.q, ctx);
   renderDeck(view, remaining(drinks, state), {
     swipe: (id, like) => set(swipe(state, id, like)),
     undo: () => set(undo(state)),
