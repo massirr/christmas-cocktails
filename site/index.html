@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shaken &amp; Smitten</title>
+  <meta name="description" content="Swipe through cocktails and mocktails, then make one step by step.">
+  <meta name="theme-color" content="#FFF0F7">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/deck.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <a class="logo" href="#/">Shaken &amp; Smitten</a>
+      <label class="pill">
+        <span class="sr" data-t="language">Language</span>
+        <select id="lang">
+          <option value="en">EN</option>
+          <option value="nl">NL</option>
+          <option value="fr">FR</option>
+        </select>
+      </label>
+    </header>
+    <main id="view" tabindex="-1"></main>
+    <nav class="tabs">
+      <a href="#/" data-tab="deck"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-deck"/></svg><span data-t="deck">Swipe</span></a>
+      <a href="#/matches" data-tab="matches"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-matches"/></svg><span data-t="matches">Matches</span><b id="count"></b></a>
+      <a href="#/all" data-tab="all"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-all"/></svg><span data-t="allTab">All</span></a>
+    </nav>
+  </div>
+  <noscript>This site needs JavaScript to deal the cards.</noscript>
+</body>
+</html>

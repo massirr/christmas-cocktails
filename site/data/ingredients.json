@@ -1,0 +1,18 @@
+{
+  "white-rum": { "en": "white rum", "nl": "witte rum", "fr": "rhum blanc" },
+  "tequila": { "en": "tequila", "nl": "tequila", "fr": "tequila" },
+  "vodka": { "en": "vodka", "nl": "wodka", "fr": "vodka" },
+  "triple-sec": { "en": "triple sec (Cointreau)", "nl": "triple sec (Cointreau)", "fr": "triple sec (Cointreau)" },
+  "aperol": { "en": "Aperol", "nl": "Aperol", "fr": "Aperol" },
+  "prosecco": { "en": "prosecco", "nl": "prosecco", "fr": "prosecco" },
+  "coffee-liqueur": { "en": "coffee liqueur (Kahlúa)", "nl": "koffielikeur (Kahlúa)", "fr": "liqueur de café (Kahlúa)" },
+  "espresso": { "en": "espresso, cooled", "nl": "espresso, afgekoeld", "fr": "espresso refroidi" },
+  "lime-juice": { "en": "lime juice", "nl": "limoensap", "fr": "jus de citron vert" },
+  "sugar-syrup": { "en": "sugar syrup", "nl": "suikersiroop", "fr": "sirop de sucre" },
+  "soda": { "en": "soda water", "nl": "spuitwater", "fr": "eau gazeuse" },
+  "mint": { "en": "fresh mint", "nl": "verse munt", "fr": "menthe fraîche" },
+  "lime": { "en": "lime", "nl": "limoen", "fr": "citron vert" },
+  "orange": { "en": "orange", "nl": "sinaasappel", "fr": "orange" },
+  "salt": { "en": "salt", "nl": "zout", "fr": "sel" },
+  "coffee-beans": { "en": "coffee beans", "nl": "koffiebonen", "fr": "grains de café" }
+}

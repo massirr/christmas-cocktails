@@ -9,8 +9,12 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      # ponytail: one grep, grows into real checks when the site has code
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Data, file size and logic tests
+        run: node --test
       - name: Finished specs have every box ticked
         run: |
           if grep -rn '\[ \]' docs/specs/done/ --include='*.md'; then
