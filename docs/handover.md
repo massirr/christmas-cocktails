@@ -14,8 +14,8 @@ and deploy-stamped file URLs so phones never mix old and new files.
 - Jigger sizes are assumed 25/50 ml (`site/data/settings.json`) until Koze measures the cups.
 
 ## Next steps
-1. Koze: measure the two jigger cups and, if they aren't 25/50 ml, change `site/data/settings.json`.
-2. Koze: print the QR code; scan it once with a phone before the party.
+1. Koze (later, not blocking): measure the two jigger cups and, if they aren't 25/50 ml, change `site/data/settings.json`.
+2. ~~Print the QR code and scan it~~: done 2026-12-21, scan opens the live site.
 - Adding a drink later: drinks are generated into `site/data/drinks.json` (one per line); edit it directly or add a
   line in the same shape. `node --test` checks every field, the three languages and the photo files.
 Deadline: live before 2026-12-24 evening.
