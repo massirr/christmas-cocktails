@@ -1,7 +1,7 @@
 // Matches (liked drinks) and All drinks (grouped by base, with search and the IBA fallback).
-import { h, icon, glass } from './dom.js';
-import { t, getLang } from './i18n.js';
-import { search } from './search.js';
+import { h, icon, glass } from './dom.js?v=dev';
+import { t, getLang } from './i18n.js?v=dev';
+import { search } from './search.js?v=dev';
 
 const BASES = ['gin', 'rum', 'vodka', 'tequila', 'whisky', 'brandy', 'wine', 'other', 'mocktail'];
 
@@ -9,14 +9,25 @@ const tile = (d, passed) => h('a', { class: `tile c-${d.colour}${passed ? ' pass
   glass(d), h('span', { class: 'tname' }, d.name[getLang()]),
   passed && h('span', { class: 'sr' }, ` (${t('passedNote')})`));
 
-const grid = (drinks, isPassed = () => false) => h('div', { class: 'grid' }, drinks.map(d => tile(d, isPassed(d.id))));
+// After a removal, focus goes to the × that took its place (or the one before, or the empty page's button).
+const unlike = (e, id, ctx) => {
+  const i = [...document.querySelectorAll('.unlike')].indexOf(e.currentTarget);
+  ctx.toggleLike(id);
+  const left = document.querySelectorAll('.unlike');
+  (left[i] ?? left[i - 1] ?? document.querySelector('.empty .cta'))?.focus();
+};
+
+const grid = (drinks, isPassed = () => false, ctx) => h('div', { class: 'grid' }, drinks.map(d => ctx
+  ? h('div', { class: 'keep' }, tile(d), h('button', { class: 'unlike', title: t('unlike').replace('{name}', d.name[getLang()]),
+      'aria-label': t('unlike').replace('{name}', d.name[getLang()]), onclick: e => unlike(e, d.id, ctx) }, icon('x')))
+  : tile(d, isPassed(d.id))));
 
 export function renderMatches(root, ctx) {
   const mine = ctx.likedIds().map(id => ctx.byId[id]).filter(Boolean);
   root.append(h('section', { class: 'list' },
     h('h1', {}, t('matches')),
-    mine.length ? grid(mine) : h('div', { class: 'empty' },
-      icon('matches', 'glass'), h('p', {}, t('matchesEmpty')), h('a', { class: 'cta', href: '#/' }, t('deck')))));
+    mine.length ? grid(mine, undefined, ctx) : h('div', { class: 'empty' },
+      icon('heart', 'glass'), h('p', {}, t('matchesEmpty')), h('a', { class: 'cta', href: '#/' }, t('deck')))));
 }
 
 export function renderAll(root, q, ctx) {

@@ -61,14 +61,16 @@ Fanned card stack, chunky round buttons. Headlines *Bagel Fat One*, body *Figtre
 glasses for drink art. Coupe and rocks glass are drawn in the same style. No emoji in the UI.
 
 **Screens and flow** (approved):
-1. **Language**: first visit picks from the phone's language (nl / fr / else en); a pill in the header switches.
+1. **Language**: first visit picks from the phone's language (nl / fr / else en); the ☰ menu switches (English / Nederlands / Français, #15).
 2. **Deck** (`#/`): fanned stack. Swipe right / heart = like, left / × = pass, ↩ = undo the last swipe.
+   Each button has its word underneath (Undo / Pass / Like, #15).
    Card shows line glass on drink colour, name, one-line bio, 2–3 hint chips (strength, taste, time).
-3. **Profile** (`#/d/<id>`): opens over the deck when a card is tapped. Photo (if any) with credit, bio,
+3. **Profile** (`#/d/<id>`): opens over the deck when a card is tapped. Photo (if any) with its credit behind a small ⓘ (#15), bio,
    ingredients with cup amounts, tools needed, "Let's make it" button, IBA link for IBA drinks
    (`https://iba-world.com/iba-cocktail/<slug>/`).
-4. **Recipe** (`#/d/<id>/<n>`): one step per screen, big text, next / back, step dots. Last screen: "Cheers".
-5. **Matches** (`#/matches`): liked drinks, newest first. Tap → profile.
+4. **Recipe** (`#/d/<id>/<n>`): one step per screen, written as a short list (one action per line, amounts
+   as white chips with the jigger drawing, #15), next / back, step dots. Last screen: "Cheers".
+5. **Matches** (`#/matches`): liked drinks, newest first. Tap → profile; the × on a tile removes it (#15).
 6. **All** (`#/all`): every drink grouped by base bottle (gin, rum, vodka, tequila, whisky, brandy,
    wine & bubbles, other, mocktails). Passed ones faded; tap → profile.
 7. **End of deck**: "second chance": deal the passed cards again, or go to Matches.
@@ -79,12 +81,16 @@ glasses for drink art. Coupe and rocks glass are drawn in the same style. No emo
    - Ranked: name hits first, then ingredient hits, then bio hits.
    - No results: "Not in our deck" + a button to `https://iba-world.com/?s=<words>` (IBA's own search, checked
      to work). Shown under the results too when there are only a few.
-9. **Navigation** (#13, Claude's call): Swipe / Matches / All as text tabs under the site name, pink bar under the
-   current one; nothing pinned to the bottom (it looked like a phone app and covered content).
+9. **Navigation** (#15, Koze): the site name and a ☰ Menu button (with the Matches count) in a header that sticks
+   to the top. The menu opens as a card over the page: Swipe, Matches, All, Your bar set, then the three languages.
+   A choice, Esc or a tap outside closes it. Nothing pinned to the bottom (#13: it looked like a phone app).
 10. **Bar set** (`#/bar`, #13): the jigger, bar spoon, shaker and muddler drawn large with one line each. Every amount
    shows a small jigger drawing with the side to fill in pink (or a bar spoon); profile tools and each step link here.
 
 Hash routes mean the phone's back button and shared links work.
+
+**Fresh files** (#15): every CSS/JS/sprite URL carries `?v=dev`; the deploy replaces it with the commit, so a phone
+never mixes an old cached file with a new page. Data is fetched with `cache: 'no-cache'`.
 
 **Desktop** (Koze): the app is a centred column (max ~480 px) on the pink background. Mouse drag swipes like
 touch (pointer events, same code). Keyboard: ← pass, → like, Enter open, Esc close. Photos use
@@ -136,7 +142,7 @@ tap targets ≥ 44 px, text contrast AA on every pastel.
   "a wine glass"), not "coupe" or "highball", so they fit whatever glasses are in the cupboard. The card art
   still draws the classic glass.
 - Photos: the Wikipedia/Commons lead photo of each drink, CC BY / CC BY-SA / CC0 only (GFDL-only skipped).
-  Resized to 480 and 960 px wide WebP with `cwebp` (~30–70 KB), credit + licence link shown under the photo.
+  Resized to 480 and 960 px wide WebP with `cwebp` (~30–70 KB), credit + licence link behind the ⓘ on the photo.
   IBA photos are "all rights reserved": never used, only linked.
 - A one-off Node script `tools/fetch-content.mjs` pulls IBA quantities and Commons photo metadata into a
   draft; Claude then writes the language fields. It is run locally, not in CI, and isn't deployed.
@@ -157,7 +163,8 @@ site/                      ← the only folder published to Pages
   js/profile.js            profile overlay
   js/recipe.js             step-by-step screen
   js/lists.js              Matches, All (grouped by base), search results
-  js/bar.js                jigger/spoon drawings next to amounts, the bar set page
+  js/bar.js                jigger/spoon drawings next to amounts, step lists, the bar set page
+  js/menu.js               the ☰ menu: open, close on choice / Esc / outside tap
   js/search.js             normalise text, match + rank drinks
   data/*.json, img/drinks/*.webp, fonts/*.woff2
 tools/*.test.mjs           CI data, size and logic tests

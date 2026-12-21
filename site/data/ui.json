@@ -1,5 +1,6 @@
 {
   "en": {
+    "menu": "Menu", "unlike": "Remove {name} from Matches", "photoCredit": "Photo credit",
     "title": "Shaken & Smitten",
     "tagline": "Swipe right on your next drink",
     "deck": "Swipe", "matches": "Matches", "all": "All drinks", "allTab": "All",
@@ -47,6 +48,7 @@
     "unit.splash": "a splash"
   },
   "nl": {
+    "menu": "Menu", "unlike": "{name} uit je matches halen", "photoCredit": "Fotobron",
     "title": "Shaken & Smitten",
     "tagline": "Swipe naar rechts voor je volgende drankje",
     "deck": "Swipen", "matches": "Matches", "all": "Alle drankjes", "allTab": "Alles",
@@ -94,6 +96,7 @@
     "unit.splash": "een scheutje"
   },
   "fr": {
+    "menu": "Menu", "unlike": "Retirer {name} des matchs", "photoCredit": "Crédit photo",
     "title": "Shaken & Smitten",
     "tagline": "Swipe à droite pour ton prochain verre",
     "deck": "Swiper", "matches": "Matchs", "all": "Tous les verres", "allTab": "Tous",

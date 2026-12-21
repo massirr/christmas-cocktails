@@ -12,12 +12,13 @@ export function h(tag, props = {}, ...kids) {
 }
 
 const NS = 'http://www.w3.org/2000/svg';
+const SPRITE = 'img/icons.svg?v=dev'; // ?v=dev becomes the commit id at deploy, so phones never mix old and new files
 export function icon(name, cls = 'ic') {
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('class', cls);
   svg.setAttribute('aria-hidden', 'true');
   const use = document.createElementNS(NS, 'use');
-  use.setAttribute('href', `img/icons.svg#i-${name}`);
+  use.setAttribute('href', `${SPRITE}#i-${name}`);
   svg.append(use);
   return svg;
 }

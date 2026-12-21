@@ -42,3 +42,10 @@ export function cups(ml, jigger, w) {
 
 // 'Add {50}.' → ['Add ', 50, '.']: text and ml alternate, so screens can draw each amount.
 export const tokens = text => text.split(/\{(\d+(?:\.\d+)?)\}/).map((x, i) => i % 2 ? Number(x) : x);
+
+// A step as short lines: one per sentence (after . or !, not after ?, because "No syrup? 2 bar spoons of sugar."
+// belongs together), and a new line after each amount in a run like "gin: {45}, vodka: {15}, and Lillet: {7.5}".
+export const lines = text => text.split(/(?<=[.!])\s+(?=[\p{Lu}\d{])/u).flatMap(s => s.split(/(?<=\}),\s+/));
+
+// Keep "petit côté" and "(≈45 ml)" whole: only the spaces around "+" and before "(" may wrap.
+export const tidy = s => s.split(' + ').map(p => p.split(' (').map(x => x.replaceAll(' ', '\u00a0')).join(' (')).join(' + ');
