@@ -1,0 +1,195 @@
+[
+  {
+    "id": "mojito", "kind": "cocktail", "base": "rum", "colour": "mint", "glass": "highball", "iba": "mojito",
+    "strength": 1, "taste": ["fresh", "sour"], "tools": ["jigger", "muddler", "spoon"],
+    "ingredients": [
+      { "key": "white-rum", "ml": 45 }, { "key": "lime-juice", "ml": 20 }, { "key": "sugar-syrup", "ml": 20 },
+      { "key": "mint", "n": 8, "unit": "leaf" }, { "key": "soda", "unit": "top" }, { "key": "lime", "n": 1, "unit": "wedge", "garnish": true }
+    ],
+    "name": { "en": "Mojito", "nl": "Mojito", "fr": "Mojito" },
+    "bio": {
+      "en": "Mint, lime and rum. Smells like a garden, drinks like a holiday.",
+      "nl": "Munt, limoen en rum. Ruikt naar een tuin, smaakt naar vakantie.",
+      "fr": "Menthe, citron vert et rhum. Ça sent le jardin, ça a le goût des vacances."
+    },
+    "steps": {
+      "en": [
+        "Put 8 mint leaves in a tall glass with sugar syrup: {20}. No syrup? Use 2 bar spoons of sugar instead.",
+        "Add lime juice: {20} (bottled, or ½ a lime squeezed by hand).",
+        "Press the mint gently with the muddler, 4 or 5 times. Bruise it, don't shred it.",
+        "Fill the glass with ice and pour in the white rum: {45}.",
+        "Top up with soda water and stir from the bottom with the bar spoon.",
+        "Finish with a lime wedge and a sprig of mint on top."
+      ],
+      "nl": [
+        "Doe 8 muntblaadjes in een hoog glas met suikersiroop: {20}. Geen siroop? Neem 2 barlepels suiker.",
+        "Voeg limoensap toe: {20} (uit een fles, of ½ limoen met de hand uitgeknepen).",
+        "Druk de munt 4 à 5 keer zacht aan met de stamper. Kneuzen, niet fijnmalen.",
+        "Vul het glas met ijs en giet de witte rum erbij: {45}.",
+        "Vul aan met spuitwater en roer van onderuit met de barlepel.",
+        "Werk af met een partje limoen en een takje munt."
+      ],
+      "fr": [
+        "Mets 8 feuilles de menthe dans un verre haut avec du sirop de sucre : {20}. Pas de sirop ? Prends 2 cuillères de bar de sucre.",
+        "Ajoute le jus de citron vert : {20} (en bouteille, ou ½ citron vert pressé à la main).",
+        "Écrase doucement la menthe avec le pilon, 4 ou 5 fois. On la froisse, on ne la hache pas.",
+        "Remplis le verre de glaçons et verse le rhum blanc : {45}.",
+        "Complète avec l'eau gazeuse et remue depuis le fond avec la cuillère de bar.",
+        "Termine avec un quartier de citron vert et un brin de menthe."
+      ]
+    },
+    "photo": null
+  },
+  {
+    "id": "margarita", "kind": "cocktail", "base": "tequila", "colour": "lime", "glass": "coupe", "iba": "margarita",
+    "strength": 2, "taste": ["sour", "fresh"], "tools": ["shaker", "jigger"],
+    "ingredients": [
+      { "key": "tequila", "ml": 50 }, { "key": "triple-sec", "ml": 20 }, { "key": "lime-juice", "ml": 15 },
+      { "key": "salt", "unit": "pinch", "garnish": true }
+    ],
+    "name": { "en": "Margarita", "nl": "Margarita", "fr": "Margarita" },
+    "bio": {
+      "en": "Tequila with a squeeze of lime and a salty kiss on the rim. Bold, bright, a little cheeky.",
+      "nl": "Tequila met limoen en een zoute kus op de rand. Gedurfd, fris, een tikje brutaal.",
+      "fr": "Tequila, citron vert et un bisou salé sur le bord. Franche, vive, un brin effrontée."
+    },
+    "steps": {
+      "en": [
+        "Optional salt rim: wet half the rim of a stemmed glass with lime and dip it in salt.",
+        "Fill the shaker with ice. Add tequila: {50}.",
+        "Add triple sec: {20}, and lime juice: {15} (bottled, or ½ a small lime squeezed by hand).",
+        "Close the shaker and shake hard for 10 seconds, until the outside feels icy.",
+        "Take off the small cap and pour through the strainer in the lid into the glass."
+      ],
+      "nl": [
+        "Zoutrand (mag): maak de helft van de rand van een glas op voet nat met limoen en dip in zout.",
+        "Vul de shaker met ijs. Voeg tequila toe: {50}.",
+        "Voeg triple sec toe: {20}, en limoensap: {15} (uit een fles, of ½ kleine limoen met de hand uitgeknepen).",
+        "Sluit de shaker en schud 10 seconden stevig, tot de buitenkant ijskoud aanvoelt.",
+        "Haal het kleine dopje eraf en schenk door de zeef in het deksel in het glas."
+      ],
+      "fr": [
+        "Bord salé (facultatif) : humidifie la moitié du bord d'un verre à pied avec du citron vert et trempe-le dans le sel.",
+        "Remplis le shaker de glaçons. Ajoute la tequila : {50}.",
+        "Ajoute le triple sec : {20}, et le jus de citron vert : {15} (en bouteille, ou ½ petit citron vert pressé à la main).",
+        "Ferme le shaker et secoue fort 10 secondes, jusqu'à ce que l'extérieur soit glacé.",
+        "Retire le petit bouchon et verse à travers la passoire du couvercle dans le verre."
+      ]
+    },
+    "photo": null
+  },
+  {
+    "id": "aperol-spritz", "kind": "cocktail", "base": "wine", "colour": "orange", "glass": "wine", "iba": "spritz",
+    "strength": 1, "taste": ["bitter", "bubbly"], "tools": ["jigger", "spoon"],
+    "ingredients": [
+      { "key": "prosecco", "ml": 90 }, { "key": "aperol", "ml": 60 }, { "key": "soda", "unit": "splash" },
+      { "key": "orange", "n": 1, "unit": "slice", "garnish": true }
+    ],
+    "name": { "en": "Aperol Spritz", "nl": "Aperol Spritz", "fr": "Spritz à l'Apérol" },
+    "bio": {
+      "en": "Orange, bubbly and bittersweet. The sunset of drinks, even in December.",
+      "nl": "Oranje, bruisend en bitterzoet. Een zonsondergang in een glas, zelfs in december.",
+      "fr": "Orange, pétillant et doux-amer. Un coucher de soleil dans un verre, même en décembre."
+    },
+    "steps": {
+      "en": [
+        "Fill a wine glass with ice, all the way up.",
+        "Pour in the prosecco first: {90}.",
+        "Add the Aperol: {60}.",
+        "Add a splash of soda water and give one gentle stir with the bar spoon.",
+        "Slide an orange slice into the glass."
+      ],
+      "nl": [
+        "Vul een wijnglas helemaal met ijs.",
+        "Giet eerst de prosecco erin: {90}.",
+        "Voeg de Aperol toe: {60}.",
+        "Een scheutje spuitwater erbij en één keer zacht roeren met de barlepel.",
+        "Schuif een schijfje sinaasappel in het glas."
+      ],
+      "fr": [
+        "Remplis un verre à vin de glaçons, jusqu'en haut.",
+        "Verse d'abord le prosecco : {90}.",
+        "Ajoute l'Apérol : {60}.",
+        "Un trait d'eau gazeuse, puis remue une fois doucement avec la cuillère de bar.",
+        "Glisse une rondelle d'orange dans le verre."
+      ]
+    },
+    "photo": null
+  },
+  {
+    "id": "espresso-martini", "kind": "cocktail", "base": "vodka", "colour": "coffee", "glass": "martini", "iba": "espresso-martini",
+    "strength": 2, "taste": ["coffee", "sweet"], "tools": ["shaker", "jigger"],
+    "ingredients": [
+      { "key": "vodka", "ml": 50 }, { "key": "coffee-liqueur", "ml": 30 }, { "key": "espresso", "ml": 30 },
+      { "key": "sugar-syrup", "ml": 10 }, { "key": "coffee-beans", "n": 3, "unit": "piece", "garnish": true }
+    ],
+    "name": { "en": "Espresso Martini", "nl": "Espresso Martini", "fr": "Espresso Martini" },
+    "bio": {
+      "en": "Wakes you up and calms you down at the same time. Silky foam, dark heart.",
+      "nl": "Maakt je wakker en rustig tegelijk. Zijdezacht schuim, donker hart.",
+      "fr": "Ça réveille et ça apaise en même temps. Mousse soyeuse, cœur noir."
+    },
+    "steps": {
+      "en": [
+        "Make an espresso and let it cool for a few minutes (hot coffee melts the ice too fast).",
+        "Fill the shaker with ice. Add vodka: {50}, and coffee liqueur: {30}.",
+        "Add the espresso: {30}, and sugar syrup: {10}. No syrup? Stir 1 bar spoon of sugar into the hot espresso first.",
+        "Close and shake really hard for 15 seconds. That's what makes the foam.",
+        "Pour through the strainer in the lid into a cocktail glass. Lay 3 coffee beans on the foam."
+      ],
+      "nl": [
+        "Zet een espresso en laat hem een paar minuten afkoelen (hete koffie smelt het ijs te snel).",
+        "Vul de shaker met ijs. Voeg wodka toe: {50}, en koffielikeur: {30}.",
+        "Voeg de espresso toe: {30}, en suikersiroop: {10}. Geen siroop? Roer 1 barlepel suiker door de hete espresso.",
+        "Sluit en schud 15 seconden heel hard. Zo krijg je het schuim.",
+        "Schenk door de zeef in het deksel in een cocktailglas. Leg 3 koffiebonen op het schuim."
+      ],
+      "fr": [
+        "Prépare un espresso et laisse-le refroidir quelques minutes (le café chaud fait fondre la glace trop vite).",
+        "Remplis le shaker de glaçons. Ajoute la vodka : {50}, et la liqueur de café : {30}.",
+        "Ajoute l'espresso : {30}, et le sirop de sucre : {10}. Pas de sirop ? Mélange 1 cuillère de bar de sucre dans l'espresso chaud.",
+        "Ferme et secoue très fort 15 secondes. C'est ça qui fait la mousse.",
+        "Verse à travers la passoire du couvercle dans un verre à cocktail. Pose 3 grains de café sur la mousse."
+      ]
+    },
+    "photo": null
+  },
+  {
+    "id": "virgin-mojito", "kind": "mocktail", "base": "mocktail", "colour": "sky", "glass": "highball", "iba": null,
+    "strength": 0, "taste": ["fresh", "bubbly"], "tools": ["jigger", "muddler", "spoon"],
+    "ingredients": [
+      { "key": "lime-juice", "ml": 25 }, { "key": "sugar-syrup", "ml": 20 }, { "key": "mint", "n": 10, "unit": "leaf" },
+      { "key": "soda", "unit": "top" }, { "key": "lime", "n": 1, "unit": "wedge", "garnish": true }
+    ],
+    "name": { "en": "Virgin Mojito", "nl": "Virgin Mojito", "fr": "Virgin Mojito" },
+    "bio": {
+      "en": "All the mint and lime, none of the rum. Fresh and honest, and no headache tomorrow.",
+      "nl": "Alle munt en limoen, geen rum. Fris en eerlijk, en morgen geen hoofdpijn.",
+      "fr": "Toute la menthe et le citron vert, sans le rhum. Frais et honnête, et pas de mal de tête demain."
+    },
+    "steps": {
+      "en": [
+        "Put 10 mint leaves in a tall glass with sugar syrup: {20}. No syrup? Use 2 bar spoons of sugar.",
+        "Add lime juice: {25} (bottled, or a whole small lime squeezed by hand).",
+        "Press the mint gently with the muddler, 4 or 5 times.",
+        "Fill the glass with ice, top up with soda water and stir from the bottom.",
+        "Finish with a lime wedge and a sprig of mint."
+      ],
+      "nl": [
+        "Doe 10 muntblaadjes in een hoog glas met suikersiroop: {20}. Geen siroop? Neem 2 barlepels suiker.",
+        "Voeg limoensap toe: {25} (uit een fles, of een hele kleine limoen met de hand uitgeknepen).",
+        "Druk de munt 4 à 5 keer zacht aan met de stamper.",
+        "Vul het glas met ijs, vul aan met spuitwater en roer van onderuit.",
+        "Werk af met een partje limoen en een takje munt."
+      ],
+      "fr": [
+        "Mets 10 feuilles de menthe dans un verre haut avec du sirop de sucre : {20}. Pas de sirop ? Prends 2 cuillères de bar de sucre.",
+        "Ajoute le jus de citron vert : {25} (en bouteille, ou un petit citron vert entier pressé à la main).",
+        "Écrase doucement la menthe avec le pilon, 4 ou 5 fois.",
+        "Remplis le verre de glaçons, complète avec l'eau gazeuse et remue depuis le fond.",
+        "Termine avec un quartier de citron vert et un brin de menthe."
+      ]
+    },
+    "photo": null
+  }
+]

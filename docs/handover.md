@@ -1,6 +1,6 @@
 # Handover — current state
 
-2026-12-21 · Design approved. Building starts (Part 1 of [`plan.md`](plan.md)).
+2026-12-21 · Part 1 done (#2): deck live on Pages. Next: Part 2 (#3).
 
 ## State
 - Design: [`design.md`](design.md) (approved by Koze). Plan: [`plan.md`](plan.md), 5 parts = 5 issues.
