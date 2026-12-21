@@ -1,5 +1,6 @@
 {
   "en": {
+    "unit.leaf.1": "1 leaf", "unit.dash.1": "1 dash", "unit.slice.1": "1 slice", "unit.wedge.1": "1 wedge", "unit.spoon.1": "1 bar spoon",
     "menu": "Menu", "unlike": "Remove {name} from Matches", "photoCredit": "Photo credit",
     "title": "Shaken & Smitten",
     "tagline": "Swipe right on your next drink",
@@ -48,6 +49,7 @@
     "unit.splash": "a splash"
   },
   "nl": {
+    "unit.leaf.1": "1 blaadje", "unit.dash.1": "1 scheutje", "unit.slice.1": "1 schijfje", "unit.wedge.1": "1 partje", "unit.spoon.1": "1 barlepel",
     "menu": "Menu", "unlike": "{name} uit je matches halen", "photoCredit": "Fotobron",
     "title": "Shaken & Smitten",
     "tagline": "Swipe naar rechts voor je volgende drankje",
@@ -96,6 +98,7 @@
     "unit.splash": "een scheutje"
   },
   "fr": {
+    "unit.leaf.1": "1 feuille", "unit.dash.1": "1 trait", "unit.slice.1": "1 rondelle", "unit.wedge.1": "1 quartier", "unit.spoon.1": "1 cuillère de bar",
     "menu": "Menu", "unlike": "Retirer {name} des matchs", "photoCredit": "Crédit photo",
     "title": "Shaken & Smitten",
     "tagline": "Swipe à droite pour ton prochain verre",
