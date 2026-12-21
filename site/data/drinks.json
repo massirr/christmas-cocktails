@@ -76,7 +76,7 @@
         "Retire le petit bouchon et verse à travers la passoire du couvercle dans le verre."
       ]
     },
-    "photo": null
+    "photo": { "author": "Akke Monasso", "licence": "CC BY-SA 3.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:MargaritaReal.jpg" }
   },
   {
     "id": "aperol-spritz", "kind": "cocktail", "base": "wine", "colour": "orange", "glass": "wine", "iba": "spritz",
