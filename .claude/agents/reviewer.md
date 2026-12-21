@@ -14,6 +14,7 @@ Check, in one pass:
 - **Behaviour:** each numbered criterion is met by the diff; nothing in Out of scope was built.
 - **Safety:** the checklist in `.claude/skills/security-check/SKILL.md`; nothing needs a server or database.
 - **Mobile & languages:** works at phone width with touch; no hard-coded text outside the translations.
+  For UI changes run `node tools/ui-check.mjs` (see `.claude/skills/ui-check/SKILL.md`) and report its findings.
 
 Report max ~15 lines, most severe first, each mapped to criteria numbers:
 `Behaviour|Safety|Mobile: <finding> (file:line) → criteria 2, 4. Fix: <one line>`

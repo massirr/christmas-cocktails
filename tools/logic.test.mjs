@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pickLang, cups, pours, tokens, lines, tidy, setStrings, t } from '../site/js/i18n.js';
+import { readFileSync } from 'node:fs';
+import { pickLang, cups, pours, tokens, lines, tidy, setStrings, t, unit } from '../site/js/i18n.js';
 import { load, swipe, unswipe, undo, secondChance, liked, passed, remaining } from '../site/js/store.js';
 import { parse } from '../site/js/router.js';
 
@@ -99,4 +100,16 @@ test('load drops swipes with a non-boolean like', () => {
   globalThis.localStorage = { getItem: () => '{"swipes":[{"id":"a","like":"false"},{"id":"b","like":false}],"lang":"fr"}', setItem() {} };
   assert.deepEqual(load(), { swipes: [{ id: 'b', like: false }], lang: 'fr' });
   delete globalThis.localStorage;
+});
+
+test('a unit with n = 1 is singular in every language', () => {
+  const ui = JSON.parse(readFileSync(new URL('../site/data/ui.json', import.meta.url)));
+  for (const lang of ['en', 'nl', 'fr']) {
+    setStrings(ui, lang);
+    for (const u of ['leaf', 'dash', 'slice', 'wedge', 'spoon']) {
+      assert.ok(ui[lang][`unit.${u}.1`], `${lang} unit.${u}.1`);
+      assert.equal(unit(u, 1), ui[lang][`unit.${u}.1`]);
+      assert.equal(unit(u, 2), ui[lang]['unit.' + u].replace('{n}', 2));
+    }
+  }
 });

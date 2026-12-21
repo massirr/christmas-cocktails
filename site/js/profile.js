@@ -1,12 +1,12 @@
 // A drink's profile: photo (or line glass), what's in it in cups, tools, and the way into the recipe.
 import { h, icon, glass, onKeys } from './dom.js?v=dev';
-import { t, getLang, cups, tidy, words } from './i18n.js?v=dev';
+import { t, getLang, cups, words, unit } from './i18n.js?v=dev';
 import { chips } from './deck.js?v=dev';
 import { pourArt, TOOL_ART } from './bar.js?v=dev';
 
 export function amount(i, jigger) {
-  if (i.ml) return tidy(cups(i.ml, jigger, words()));
-  if (i.unit) return t('unit.' + i.unit).replace('{n}', i.n ?? '');
+  if (i.ml) return cups(i.ml, jigger, words()); // the column keeps it whole when there's room, wraps between words when not
+  if (i.unit) return unit(i.unit, i.n);
   return '';
 }
 

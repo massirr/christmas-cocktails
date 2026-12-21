@@ -34,7 +34,7 @@
 .ings li + li { border-top: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent); }
 .ings .amt { font-weight: 800; }
 .ings .amt small { display: block; font-weight: 600; font-size: 13px; opacity: .7; }
-.ings em { font-style: normal; opacity: .65; white-space: nowrap; }
+.ings em { font-style: normal; opacity: .65; }
 .tools li:first-child { background: var(--white); color: var(--ink); }
 .profile .cta { margin-top: 10px; }
 .profile .link { align-self: center; }

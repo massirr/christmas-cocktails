@@ -49,3 +49,6 @@ export const lines = text => text.split(/(?<=[.!])\s+(?=[\p{Lu}\d{])/u).flatMap(
 
 // Keep "petit côté" and "(≈45 ml)" whole: only the spaces around "+" and before "(" may wrap.
 export const tidy = s => s.split(' + ').map(p => p.split(' (').map(x => x.replaceAll(' ', '\u00a0')).join(' (')).join(' + ');
+
+// "{n} slices" with n = 1 reads "1 slices"; a ".1" string holds the singular when the language needs one.
+export const unit = (u, n) => (n === 1 && ui[lang]?.[`unit.${u}.1`]) || t('unit.' + u).replace('{n}', n ?? '');

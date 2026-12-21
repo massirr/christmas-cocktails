@@ -8,6 +8,7 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -15,6 +16,8 @@ jobs:
           node-version: 22
       - name: Data, file size and logic tests
         run: node --test
+      - name: Layout check (headless Chrome, every screen, en/nl/fr, 320 and 390 px wide)
+        run: node tools/ui-check.mjs
       - name: Finished specs have every box ticked
         run: |
           if grep -rn '\[ \]' docs/specs/done/ --include='*.md'; then
