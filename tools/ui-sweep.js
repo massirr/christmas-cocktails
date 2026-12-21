@@ -3,6 +3,14 @@
 async () => {
   const found = [];
   const tick = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+  // Change page and wait for that exact page's hashchange: the site draws in its own listener, registered first.
+  // (Just waiting a frame measured stale pages: hashchange events can arrive several pages late.)
+  const go = hash => new Promise((ok, fail) => {
+    const done = e => { if (new URL(e.newURL).hash === hash) { removeEventListener('hashchange', done); tick().then(ok); } };
+    addEventListener('hashchange', done);
+    setTimeout(() => fail(new Error('page never drew: ' + hash)), 3000);
+    location.hash = hash;
+  });
   const W = document.documentElement.clientWidth;
 
   // Where each sprite symbol really draws, in its own viewBox units (measured once from the sprite file).
@@ -80,14 +88,28 @@ async () => {
     }
   }
 
+  // 4. Three or more round icon buttons in a row are evenly spaced (a long label must not push one aside).
+  const mid = el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
+  function spacing(where, root) {
+    for (const row of root.querySelectorAll('*')) {
+      const btns = [...row.children].map(c => c.matches('button') ? c : c.querySelector(':scope > button'))
+        .filter(b => b && visible(b) && !b.textContent.trim() && b.querySelector('svg'))
+        .filter((b, _, all) => Math.abs(mid(b) - mid(all[0])) < 2); // same row: centres level (sizes may differ)
+      if (btns.length < 3) continue;
+      const xs = btns.map(b => { const r = b.getBoundingClientRect(); return r.left + r.width / 2; });
+      const gaps = xs.slice(1).map((x, i) => Math.round(x - xs[i]));
+      if (Math.max(...gaps) - Math.min(...gaps) > 2) found.push({ what: `icon buttons in a row are unevenly spaced (${gaps.join(' / ')}px apart)`, where });
+    }
+  }
+
   const drinks = await (await fetch('data/drinks.json')).json();
   const pages = ['#/', '#/matches', '#/all', '#/bar', ...drinks.flatMap(d =>
     [`#/d/${d.id}`, ...Array.from({ length: d.steps.en.length + 1 }, (_, i) => `#/d/${d.id}/${i + 1}`)])];
   for (const lang of ['en', 'nl', 'fr']) {
     document.querySelector(`[data-lang="${lang}"]`).click();
     for (const hash of pages) {
-      location.hash = hash; await tick();
-      scrollTo(0, 0); check(`${lang} ${hash}`, document.querySelector('.app'));
+      await go(hash);
+      scrollTo(0, 0); check(`${lang} ${hash}`, document.querySelector('.app')); spacing(`${lang} ${hash}`, document.querySelector('.app'));
     }
     document.querySelector('.burger').click(); await tick();
     check(`${lang} menu`, document.getElementById('menu'));

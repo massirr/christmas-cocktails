@@ -21,9 +21,10 @@
 .stamp.yes { left: 18px; transform: rotate(-10deg); color: var(--hot); border-color: var(--hot); opacity: var(--yes, 0); }
 .stamp.no { right: 18px; transform: rotate(9deg); opacity: var(--no, 0); }
 
-.actions { display: flex; justify-content: center; gap: 18px; margin: 22px 0 4px; }
+/* Three equal columns: the X stays in the middle whatever the labels say; a long label wraps between its words. */
+.actions { display: grid; grid-template-columns: repeat(3, minmax(0, 112px)); justify-content: center; gap: 8px; margin: 22px 0 4px; }
 .act { display: grid; grid-template-rows: 64px auto; justify-items: center; align-items: center; gap: 4px; }
-.act label { font-size: 13px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+.act label { font-size: 13px; font-weight: 800; line-height: 1.2; text-align: center; cursor: pointer; }
 .act:has(:disabled) label { opacity: .35; }
 .hint { text-align: center; font-size: 14px; font-weight: 600; margin: 8px 20px 0; opacity: .75; }
 
