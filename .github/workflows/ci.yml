@@ -1,0 +1,18 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # ponytail: one grep, grows into real checks when the site has code
+      - name: Finished specs have every box ticked
+        run: |
+          if grep -rn '\[ \]' docs/specs/done/ --include='*.md'; then
+            echo "Unticked criteria in a finished spec"; exit 1
+          fi
