@@ -72,3 +72,8 @@ test('mocktails are spread through the deck (never more than 7 cocktails in a ro
   const runs = drinks.map(d => d.kind === 'mocktail' ? '|' : '.').join('').split('|');
   assert.ok(Math.max(...runs.map(r => r.length)) <= 7, runs.join('|'));
 });
+
+test('no two drinks share a photo', () => {
+  const src = drinks.filter(d => d.photo).map(d => d.photo.source);
+  assert.equal(new Set(src).size, src.length);
+});

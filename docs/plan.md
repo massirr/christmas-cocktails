@@ -147,5 +147,5 @@ name (2) or bio (1), any language; sorted by score desc, ties in file order; emp
       merge. Each batch is live after merge.
 
 ## Part 5: party prep (issue: "QR code and final phone check")
-- [ ] QR PNG for the live URL (Python `qrcode` in a scratch venv, or an online-free method), saved for Koze to
+- [x] QR PNG for the live URL (Python `qrcode` in a scratch venv, or an online-free method), saved for Koze to
       print, not deployed. Final check on a real phone via Pages URL.
