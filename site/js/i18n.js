@@ -14,10 +14,11 @@ export const t = key => ui[lang]?.[key] ?? ui.en?.[key] ?? key;
 export const words = () => ({ big: t('cup.big'), small: t('cup.small'), half: t('cup.half'), spoon: t('cup.spoon') });
 
 // Closest mix of big cups, one small cup and half a small cup; ties go to fewer pours.
-// Up to 10 ml the bar spoon (≈5 ml) is more honest than "a sliver of a cup".
+// Over 100 ml just the amount. Up to 10 ml the bar spoon (≈5 ml) is more honest than "a sliver of a cup".
 export function cups(ml, jigger, w) {
   const about = ` (≈${ml} ml)`;
-  if (ml <= 10) return `${Math.max(1, Math.round(ml / 5))}× ${w.spoon}${about}`;
+  if (ml > 100) return `≈${ml} ml`; // top-ups: nobody pours 150 ml with a jigger
+  if (ml <= 10) { const n = Math.max(1, Math.round(ml / 5)); return `${n}× ${w.spoon} (≈${n * 5} ml)`; } // shown ml = what the spoons hold
   let best;
   for (let b = 0; b <= 4; b++) for (let s = 0; s <= 1; s++) for (let h = 0; h <= 1; h++) {
     if (!b && !s && !h) continue;
