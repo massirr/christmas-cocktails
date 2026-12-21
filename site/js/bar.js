@@ -1,6 +1,6 @@
 // The bar set made visible: a drawing per pour next to every amount, and the "Your bar set" page.
-import { h, icon, onKeys } from './dom.js';
-import { t, cups, pours, tokens, words } from './i18n.js';
+import { h, icon, onKeys } from './dom.js?v=dev';
+import { t, cups, pours, tokens, lines, tidy, words } from './i18n.js?v=dev';
 
 const ART = { big: 'j-big', small: 'j-small', half: 'j-half', spoon: 't-spoon' };
 export const TOOL_ART = { jigger: 'j-big', spoon: 't-spoon', shaker: 't-shaker', muddler: 't-muddler' };
@@ -8,9 +8,16 @@ export const TOOL_ART = { jigger: 'j-big', spoon: 't-spoon', shaker: 't-shaker',
 // The jigger drawings for one amount (none for top-ups); the words next to them carry the meaning.
 export const pourArt = (ml, jigger) => h('span', { class: 'pours' }, pours(ml, jigger).map(k => icon(ART[k], 'ic pour')));
 
-// A recipe step with each {ml} drawn as jigger + words, e.g. [small side filled] "small cup (≈25 ml)".
-export const stepText = (text, jigger) => tokens(text).map(x => typeof x === 'string' ? x
-  : h('span', { class: 'amount' }, pourArt(x, jigger), cups(x, jigger, words())));
+// A recipe step as a short list; each {ml} becomes a chip: jigger drawing + "small cup (≈25 ml)".
+export const stepList = (text, jigger) => h('ul', { class: 'lines' }, lines(text).map(line => h('li', {},
+  tokens(line).map(x => typeof x === 'string' ? x
+    : amountChip(pourArt(x, jigger), tidy(cups(x, jigger, words())))))));
+
+// The drawing and the first words stay on one line; the amount may only wrap before "+" or "(≈ … ml)".
+const amountChip = (art, text) => {
+  const [first, ...rest] = text.split(/(?= \+ | \()/);
+  return h('span', { class: 'amount' }, h('span', { class: 'nw' }, art, first), ...rest);
+};
 
 function tool(art, title, text) {
   return h('section', { class: 'tool' },

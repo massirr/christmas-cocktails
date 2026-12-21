@@ -1,7 +1,7 @@
 // One step per screen. Step total+1 is the "Cheers" screen. Arrow keys move between steps.
-import { h, icon, glass, onKeys } from './dom.js';
-import { t, getLang } from './i18n.js';
-import { stepText } from './bar.js';
+import { h, icon, glass, onKeys } from './dom.js?v=dev';
+import { t, getLang } from './i18n.js?v=dev';
+import { stepList } from './bar.js?v=dev';
 
 export function renderStep(root, d, n, ctx) {
   const lang = getLang(), steps = d.steps[lang], total = steps.length;
@@ -22,7 +22,7 @@ export function renderStep(root, d, n, ctx) {
     root.append(head,
       h('section', { class: `step c-${d.colour}`, 'aria-live': 'polite' },
         h('p', { class: 'num' }, String(n)),
-        h('p', { class: 'text' }, stepText(steps[n - 1], ctx.settings.jigger)),
+        stepList(steps[n - 1], ctx.settings.jigger),
         h('a', { class: 'link', href: '#/bar' }, icon('j-small', 'ic pour'), t('bar.what'))),
       h('ol', { class: 'dots', 'aria-hidden': 'true' }, steps.map((_, i) => h('li', { class: i < n ? 'on' : '' }))),
       h('div', { class: 'stepnav' },

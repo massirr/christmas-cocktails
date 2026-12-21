@@ -8,11 +8,20 @@
 .hero .glass { width: 46%; }
 .hero.photo { position: relative; display: block; background: var(--ink); }
 .hero.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.hero figcaption {
-  position: absolute; left: 8px; right: 8px; bottom: 8px; font-size: 12px; line-height: 1.4; color: var(--white);
-  background: rgb(42 20 56 / .72); border-radius: 8px; padding: 3px 8px;
+/* Photo credit behind a small ⓘ: the licence needs it, the photo doesn't need it covering the drink. */
+.credit { position: absolute; left: 10px; right: 10px; bottom: 10px; text-align: right; pointer-events: none; }
+.credit summary {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; pointer-events: auto; cursor: pointer;
+  background: rgb(42 20 56 / .72); color: var(--white); font: italic 800 17px/1 Georgia, serif; list-style: none;
 }
-.hero figcaption a { color: var(--white); }
+.credit summary { position: relative; }
+.credit summary::before { content: ''; position: absolute; inset: -6px; } /* 44px to tap, 32px to see */
+.credit summary::-webkit-details-marker { display: none; }
+.credit p {
+  position: absolute; right: 0; bottom: 40px; margin: 0; text-align: left; pointer-events: auto;
+  font-size: 12px; line-height: 1.4; color: var(--white); background: rgb(42 20 56 / .85); border-radius: 8px; padding: 4px 8px;
+}
+.credit a { color: var(--white); }
 .profile .body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; background: var(--white); }
 .profile h1 { font-size: clamp(32px, 9vw, 42px); }
 .profile h2 { font-family: Figtree, system-ui, sans-serif; font-weight: 900; font-size: 15px; margin-top: 8px; }
@@ -35,7 +44,15 @@
   margin: 10px 18px 0; padding: 24px; background: var(--bg); border: var(--line); border-radius: 26px; box-shadow: 6px 6px 0 var(--ink);
 }
 .step .num { margin: 0; font-family: var(--display); font-size: 56px; line-height: 1; }
-.step .text { margin: 0; font-size: clamp(22px, 6.4vw, 28px); line-height: 1.3; font-weight: 800; }
+/* A step is a short list: one action per line, amounts in white chips with the cup drawing. */
+.lines { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.lines li { position: relative; padding-left: 24px; font-size: clamp(19px, 5.4vw, 23px); line-height: 1.45; font-weight: 700; }
+.lines li::before {
+  content: ''; position: absolute; left: 0; top: .48em; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--hot); border: 2px solid var(--ink); box-sizing: border-box;
+}
+.lines li:only-child { padding-left: 0; }
+.lines li:only-child::before { display: none; }
 .step.done { text-align: center; align-items: center; }
 .step.done .glass { width: 120px; }
 .step.done h1 { font-size: 44px; }
@@ -45,7 +62,7 @@
 .dots { display: flex; justify-content: center; gap: 6px; list-style: none; padding: 0; margin: 18px 0 0; }
 .dots li { width: 22px; height: 9px; border: 2px solid var(--ink); border-radius: 9px; background: var(--white); }
 .dots li.on { background: var(--ink); }
-.stepnav { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; margin: 18px 18px 0; }
+.stepnav { display: grid; grid-template-columns: auto 1fr; gap: 12px; margin: 18px 18px 0; } /* Back takes what its word needs */
 
 /* Lists: Matches and All drinks. */
 .list { padding: 18px 18px 0; display: flex; flex-direction: column; gap: 12px; }
@@ -60,6 +77,12 @@
 .tile .glass { width: 56px; }
 .tile .tname { font-weight: 800; font-size: 15px; line-height: 1.2; }
 .tile.passed { opacity: .45; }
+.keep { position: relative; display: grid; }
+.unlike {
+  position: absolute; top: -8px; right: -8px; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; cursor: pointer;
+  border: 2px solid var(--ink); border-radius: 50%; background: var(--white); box-shadow: 2px 2px 0 var(--ink);
+}
+.unlike .ic { width: 18px; height: 18px; }
 .tile:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 .search {
   display: flex; align-items: center; gap: 8px; padding: 0 14px; border: var(--line); border-radius: 16px;
@@ -82,7 +105,11 @@
 .ings .pours { flex: 0 0 34px; display: flex; flex-direction: column; margin: 0; }
 .ings .pours .ic { width: 34px; height: 34px; }
 .ings li > span:last-child { min-width: 0; overflow-wrap: break-word; }
-.step .amount { white-space: normal; }
+.step .amount {
+  font-weight: 800; background: var(--white); border: 2px solid var(--ink); border-radius: 10px; padding: 0 6px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.step .amount .nw { white-space: nowrap; }
 .step .amount .pours { margin: 0 2px 0 0; }
 .step .amount .ic.pour { width: 1.3em; height: 1.3em; vertical-align: -.35em; }
 .step .link, .toolshead .link { align-self: flex-start; padding: 6px 0; font-size: 15px; }

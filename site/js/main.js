@@ -1,14 +1,16 @@
 // Entry point: loads the data, keeps the guest's state, and draws the screen the URL asks for.
-import { pickLang, setStrings, t, getLang } from './i18n.js';
-import { load, save, swipe, unswipe, undo, secondChance, liked, passed, remaining } from './store.js';
-import { parse } from './router.js';
-import { renderDeck } from './deck.js';
-import { renderProfile } from './profile.js';
-import { renderStep } from './recipe.js';
-import { renderMatches, renderAll } from './lists.js';
-import { renderBar } from './bar.js';
+import { pickLang, setStrings, t, getLang } from './i18n.js?v=dev';
+import { load, save, swipe, unswipe, undo, secondChance, liked, passed, remaining } from './store.js?v=dev';
+import { parse } from './router.js?v=dev';
+import { renderDeck } from './deck.js?v=dev';
+import { renderProfile } from './profile.js?v=dev';
+import { renderStep } from './recipe.js?v=dev';
+import { renderMatches, renderAll } from './lists.js?v=dev';
+import { renderBar } from './bar.js?v=dev';
+import './menu.js?v=dev';
 
-const get = f => fetch(`data/${f}.json`).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
+// no-cache: always ask the server whether the drinks changed (it answers 304 when they didn't).
+const get = f => fetch(`data/${f}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
 const data = await Promise.all(['drinks', 'ui', 'ingredients', 'settings'].map(get)).catch(() => null);
 if (!data) {
   document.getElementById('view').textContent = "Couldn't load the drinks. Reload the page. · Laden mislukt, herlaad de pagina. · Chargement raté, recharge la page.";
@@ -17,7 +19,7 @@ if (!data) {
 const [drinks, ui, ingredients, settings] = data;
 const byId = Object.fromEntries(drinks.map(d => [d.id, d]));
 const view = document.getElementById('view');
-const langSelect = document.getElementById('lang');
+const langButtons = document.querySelectorAll('[data-lang]');
 
 let state = load();
 state.swipes = state.swipes.filter(x => byId[x.id]); // drinks removed from the deck since the last visit
@@ -28,7 +30,8 @@ function setLang(l) {
   save(state);
   setStrings(ui, l);
   document.documentElement.lang = l;
-  langSelect.value = l;
+  for (const b of langButtons) b.setAttribute('aria-pressed', String(b.dataset.lang === l));
+  document.querySelector('.langs').setAttribute('aria-label', t('language'));
   document.title = t('title');
   for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
   render();
@@ -55,9 +58,9 @@ let prevHash = '#/', curHash = location.hash; // where "back" on the bar set goe
 function render() {
   const r = parse(location.hash);
   const d = r.id && byId[r.id];
-  const tab = ['deck', 'matches', 'all'].includes(r.view) ? r.view : null; // drink, step and bar pages sit outside the tabs
+  const tab = ['deck', 'matches', 'all', 'bar'].includes(r.view) ? r.view : null; // drink and step pages aren't in the menu
   for (const a of document.querySelectorAll('[data-tab]')) a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
-  document.getElementById('count').textContent = liked(state).length || '';
+  for (const b of document.querySelectorAll('.count')) b.textContent = liked(state).length || '';
   view.replaceChildren();
   document.onkeydown = null;
   view.className = 'view-' + r.view;
@@ -78,7 +81,7 @@ function render() {
   });
 }
 
-langSelect.addEventListener('change', () => setLang(langSelect.value));
+for (const b of langButtons) b.addEventListener('click', () => setLang(b.dataset.lang));
 addEventListener('hashchange', () => {
   if (location.hash !== curHash) { prevHash = curHash.startsWith('#/bar') ? prevHash : curHash || '#/'; curHash = location.hash; }
   render(); scrollTo(0, 0); view.focus({ preventScroll: true });

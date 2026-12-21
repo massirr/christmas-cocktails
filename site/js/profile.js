@@ -1,11 +1,11 @@
 // A drink's profile: photo (or line glass), what's in it in cups, tools, and the way into the recipe.
-import { h, icon, glass, onKeys } from './dom.js';
-import { t, getLang, cups, words } from './i18n.js';
-import { chips } from './deck.js';
-import { pourArt, TOOL_ART } from './bar.js';
+import { h, icon, glass, onKeys } from './dom.js?v=dev';
+import { t, getLang, cups, tidy, words } from './i18n.js?v=dev';
+import { chips } from './deck.js?v=dev';
+import { pourArt, TOOL_ART } from './bar.js?v=dev';
 
 export function amount(i, jigger) {
-  if (i.ml) return cups(i.ml, jigger, words());
+  if (i.ml) return tidy(cups(i.ml, jigger, words()));
   if (i.unit) return t('unit.' + i.unit).replace('{n}', i.n ?? '');
   return '';
 }
@@ -17,8 +17,9 @@ export function photo(d) {
   return h('figure', { class: 'hero photo' },
     h('img', { src: src(480), srcset: `${src(480)} 480w, ${src(960)} 960w`, sizes: '(min-width: 560px) 480px, 100vw',
       alt: d.name[getLang()], width: 480, height: 360, loading: 'lazy', decoding: 'async' }),
-    h('figcaption', {}, `${t('photo')}: `, h('a', { href: p.source, target: '_blank', rel: 'noopener' }, p.author || 'Wikimedia Commons'),
-      ', ', p.licenceUrl ? h('a', { href: p.licenceUrl, target: '_blank', rel: 'noopener' }, p.licence) : p.licence, ` (${t('cropped')})`));
+    // The licences need the credit; behind ⓘ it stays one tap away without covering the photo.
+    h('details', { class: 'credit' }, h('summary', { 'aria-label': t('photoCredit'), title: t('photoCredit') }, 'i'), h('p', {}, `${t('photo')}: `, h('a', { href: p.source, target: '_blank', rel: 'noopener' }, p.author || 'Wikimedia Commons'),
+      ', ', p.licenceUrl ? h('a', { href: p.licenceUrl, target: '_blank', rel: 'noopener' }, p.licence) : p.licence, ` (${t('cropped')})`)));
 }
 
 export function renderProfile(root, d, ctx) {

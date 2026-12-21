@@ -77,3 +77,22 @@ test('no two drinks share a photo', () => {
   const src = drinks.filter(d => d.photo).map(d => d.photo.source);
   assert.equal(new Set(src).size, src.length);
 });
+
+test('every code, style and sprite URL carries the deploy stamp ?v=dev', () => {
+  const html = readFileSync('site/index.html', 'utf8');
+  for (const m of html.matchAll(/(?:href|src)="((?:css|js)\/[^"]+)"/g)) assert.ok(m[1].endsWith('?v=dev'), m[1]);
+  for (const m of html.matchAll(/img\/icons\.svg[^#"]*/g)) assert.equal(m[0], 'img/icons.svg?v=dev', 'index.html sprite');
+  for (const f of readdirSync('site/js')) {
+    const src = readFileSync(`site/js/${f}`, 'utf8');
+    for (const m of src.matchAll(/from '(\.[^']+)'/g)) assert.ok(m[1].endsWith('?v=dev'), `${f}: ${m[1]}`);
+    for (const m of src.matchAll(/img\/icons\.svg[^#'`]*/g)) assert.equal(m[0], 'img/icons.svg?v=dev', f);
+  }
+});
+
+test('every page module parses (main.js and menu.js touch the page on load, so only their syntax is checked)', async () => {
+  for (const f of readdirSync(new URL('../site/js/', import.meta.url))) {
+    const url = new URL(`../site/js/${f}`, import.meta.url);
+    if (['main.js', 'menu.js'].includes(f)) new Function(readFileSync(url, 'utf8').replace(/^import .*$/gm, '').replace(/^export /gm, '').replace(/\bawait\b/g, ''));
+    else await import(url);
+  }
+});

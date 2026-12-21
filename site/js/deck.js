@@ -1,6 +1,6 @@
 // The swipe deck: a fanned stack, drag or buttons or arrow keys, undo, and the end-of-deck screen.
-import { h, icon, glass, reduced, onKeys } from './dom.js';
-import { t, getLang } from './i18n.js';
+import { h, icon, glass, reduced, onKeys } from './dom.js?v=dev';
+import { t, getLang } from './i18n.js?v=dev';
 
 export const chips = d => h('ul', { class: 'chips' },
   h('li', {}, t('strength.' + d.strength)), ...d.taste.map(x => h('li', {}, t('taste.' + x))));
@@ -47,8 +47,10 @@ export function renderDeck(root, left, on) {
   top.setAttribute('role', 'button');
   top.setAttribute('aria-label', top3[0].name[getLang()]);
 
-  const btn = (cls, name, label, fn, disabled) =>
-    h('button', { class: `btn ${cls}`, 'aria-label': t(label), title: t(label), onclick: fn, disabled }, icon(name));
+  // Each round button carries its word underneath, so nobody has to guess what the X does.
+  const btn = (cls, name, label, fn, disabled) => h('div', { class: 'act' },
+    h('button', { class: `btn ${cls}`, id: 'b-' + label, onclick: fn, disabled }, icon(name)),
+    h('label', { for: 'b-' + label }, t(label)));
   root.append(stack,
     h('div', { class: 'actions' },
       btn('small', 'undo', 'undo', () => !busy && on.undo(), !on.canUndo),

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pickLang, cups, pours, tokens, setStrings, t } from '../site/js/i18n.js';
+import { pickLang, cups, pours, tokens, lines, tidy, setStrings, t } from '../site/js/i18n.js';
 import { load, swipe, unswipe, undo, secondChance, liked, passed, remaining } from '../site/js/store.js';
 import { parse } from '../site/js/router.js';
 
@@ -32,6 +32,19 @@ test('pours: which drawings an amount needs', () => {
 test('tokens splits steps into text and ml', () => {
   assert.deepEqual(tokens('Add {50}, then {7.5}.'), ['Add ', 50, ', then ', 7.5, '.']);
   assert.deepEqual(tokens('No tokens'), ['No tokens']);
+});
+
+test('lines: a line per sentence and per amount in a run', () => {
+  assert.deepEqual(lines('Fill with ice. Add gin: {45}. No syrup? 2 bar spoons of sugar.'),
+    ['Fill with ice.', 'Add gin: {45}.', 'No syrup? 2 bar spoons of sugar.']);
+  assert.deepEqual(lines('Add gin: {45}, vodka: {15}, and Lillet: {7.5}.'), ['Add gin: {45}', 'vodka: {15}', 'and Lillet: {7.5}.']);
+  assert.deepEqual(lines('Wait (≈45 ml). Then stir, gently.'), ['Wait (≈45 ml).', 'Then stir, gently.']);
+});
+
+test('tidy: amounts break only around + and before (≈ … ml)', () => {
+  const nb = '\u00a0';
+  assert.equal(tidy('grand côté + ½ petit côté (≈60 ml)'), `grand${nb}côté + ½${nb}petit${nb}côté (≈60${nb}ml)`);
+  assert.equal(tidy('≈150 ml'), `≈150${nb}ml`);
 });
 
 test('pickLang', () => {
