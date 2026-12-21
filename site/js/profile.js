@@ -2,6 +2,7 @@
 import { h, icon, glass, onKeys } from './dom.js';
 import { t, getLang, cups, words } from './i18n.js';
 import { chips } from './deck.js';
+import { pourArt, TOOL_ART } from './bar.js';
 
 export function amount(i, jigger) {
   if (i.ml) return cups(i.ml, jigger, words());
@@ -34,11 +35,13 @@ export function renderProfile(root, d, ctx) {
       h('p', { class: 'bio' }, d.bio[lang]),
       h('h2', {}, t('ingredients')),
       h('ul', { class: 'ings' }, d.ingredients.map(i => h('li', {},
+        i.ml ? pourArt(i.ml, ctx.settings.jigger) : h('span', { class: 'pours' }),
         h('span', { class: 'amt' }, ...amount(i, ctx.settings.jigger).split(/ (?=\(≈)/).map((x, k) => k ? h('small', {}, x) : x)),
         h('span', {}, ctx.ingName(i.key), i.garnish && h('em', {}, ` (${t('garnish')})`))))),
-      h('h2', {}, t('tools')),
+      h('div', { class: 'toolshead' }, h('h2', {}, t('tools')), h('a', { class: 'link', href: '#/bar' }, t('bar.what'))),
       h('ul', { class: 'chips tools' },
-        h('li', {}, t('glass.' + d.glass)), d.tools.map(x => h('li', {}, t('tool.' + x)))),
+        h('li', {}, icon('g-' + d.glass, 'ic pour'), t('glass.' + d.glass)),
+        d.tools.map(x => h('li', {}, icon(TOOL_ART[x], 'ic pour'), t('tool.' + x)))),
       h('a', { class: 'cta', href: `#/d/${d.id}/1` }, t('letsMake')),
       d.iba && h('a', { class: 'link', href: `https://iba-world.com/iba-cocktail/${d.iba}/`, target: '_blank', rel: 'noopener' },
         icon('out'), t('ibaLink')))));

@@ -40,24 +40,23 @@ button, select, input { font: inherit; color: inherit; }
 }
 main, main:focus-visible { flex: 1; display: flex; flex-direction: column; outline: none; }
 
-.top { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 6px; gap: 12px; }
+.top { padding: 14px 20px 0; }
+.brand { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .logo { font-family: var(--display); font-size: 22px; text-decoration: none; white-space: nowrap; }
 .pill { display: inline-flex; border: var(--line); border-radius: 99px; background: var(--white); box-shadow: 2px 2px 0 var(--ink); }
 .pill select { appearance: none; border: 0; background: none; font-weight: 800; padding: 4px 14px; cursor: pointer; }
 
-.tabs {
-  position: sticky; bottom: 0; display: flex; gap: 4px; margin: 10px 14px 14px; padding: 5px;
-  border: var(--line); border-radius: 99px; background: var(--white); box-shadow: 3px 3px 0 var(--ink);
-}
+/* Website-style text tabs under the name; the pink bar marks where you are. Nothing is pinned to the bottom. */
+.tabs { display: flex; gap: 24px; margin-top: 6px; border-bottom: 2px solid var(--ink); }
 .tabs a {
-  flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px;
-  border-radius: 99px; text-decoration: none; font-weight: 800; font-size: 14px; white-space: nowrap;
+  position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  text-decoration: none; font-weight: 800; font-size: 16px; white-space: nowrap; color: color-mix(in srgb, var(--ink) 70%, transparent);
 }
-.tabs .ic { width: 20px; height: 20px; }
-.tabs a[aria-current] { background: var(--ink); color: var(--white); }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current] { color: var(--ink); }
+.tabs a[aria-current]::after { content: ''; position: absolute; left: -2px; right: -2px; bottom: -2px; height: 6px; border-radius: 4px 4px 0 0; background: var(--hot); }
 .tabs b { background: var(--hot); color: var(--ink); border-radius: 99px; padding: 0 7px; font-size: 12px; }
 .tabs b:empty { display: none; }
-@media (max-width: 370px) { .tabs a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 
 /* Buttons */
 .btn {

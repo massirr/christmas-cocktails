@@ -41,6 +41,7 @@
     "glass.flute": "Flute", "glass.snifter": "Brandy glass", "glass.highball": "Tall glass",
     "glass.rocks": "Short glass", "glass.mug": "Mug or heatproof glass",
     "cup.big": "big cup", "cup.small": "small cup", "cup.half": "½", "cup.spoon": "bar spoon",
+    "bar.title": "Your bar set", "bar.what": "Which cup is which?", "bar.intro": "Everything the recipes use. Pink shows how far to fill.", "bar.jigger": "Two cups back to back, without markings. Turn it so the side you need is on top and fill it to the rim; for ½, fill the small cup halfway.", "bar.spoon": "The long, twisted spoon. Stir with it, or measure small amounts: one spoonful is about 5 ml.", "bar.shaker": "Three parts: the tin, the lid with a strainer built in, and the little cap. Shake with the cap on; to pour, take only the cap off.", "bar.muddler": "The thick stick. Press mint, lime or fruit at the bottom of the shaker or glass to squeeze out the juice. Press, don't smash.",
     "unit.leaf": "{n} leaves", "unit.dash": "{n} dashes", "unit.slice": "{n} slices", "unit.wedge": "{n} wedges",
     "unit.piece": "{n}", "unit.top": "to top up", "unit.pinch": "a pinch", "unit.spoon": "{n} bar spoons",
     "unit.splash": "a splash"
@@ -87,6 +88,7 @@
     "glass.flute": "Flûte", "glass.snifter": "Cognacglas", "glass.highball": "Hoog glas",
     "glass.rocks": "Laag glas", "glass.mug": "Mok of hittebestendig glas",
     "cup.big": "grote kant", "cup.small": "kleine kant", "cup.half": "½", "cup.spoon": "barlepel",
+    "bar.title": "Je barset", "bar.what": "Welke kant is welke?", "bar.intro": "Alles wat de recepten gebruiken. Roze toont hoe ver je vult.", "bar.jigger": "Twee bekertjes rug aan rug, zonder streepjes. Draai de kant die je nodig hebt naar boven en vul tot de rand; voor ½ vul je de kleine kant half.", "bar.spoon": "De lange, gedraaide lepel. Om mee te roeren, of om kleine hoeveelheden af te meten: één lepel is ongeveer 5 ml.", "bar.shaker": "Drie delen: de beker, het deksel met ingebouwde zeef, en het dopje. Schud met het dopje erop; om te schenken haal je alleen het dopje eraf.", "bar.muddler": "De dikke stok. Druk munt, limoen of fruit onderin de shaker of het glas aan, zodat het sap vrijkomt. Drukken, niet slaan.",
     "unit.leaf": "{n} blaadjes", "unit.dash": "{n} scheutjes", "unit.slice": "{n} schijfjes", "unit.wedge": "{n} partjes",
     "unit.piece": "{n}", "unit.top": "om aan te vullen", "unit.pinch": "een snufje", "unit.spoon": "{n} barlepels",
     "unit.splash": "een scheutje"
@@ -133,6 +135,7 @@
     "glass.flute": "Flûte", "glass.snifter": "Verre à cognac", "glass.highball": "Verre haut",
     "glass.rocks": "Verre bas", "glass.mug": "Tasse ou verre résistant à la chaleur",
     "cup.big": "grand côté", "cup.small": "petit côté", "cup.half": "½", "cup.spoon": "cuillère de bar",
+    "bar.title": "Ton kit de bar", "bar.what": "Quel côté est lequel ?", "bar.intro": "Tout ce que les recettes utilisent. Le rose montre jusqu'où remplir.", "bar.jigger": "Deux petits gobelets dos à dos, sans graduations. Tourne le côté dont tu as besoin vers le haut et remplis jusqu'au bord ; pour ½, remplis le petit côté à moitié.", "bar.spoon": "La longue cuillère torsadée. Pour remuer, ou mesurer de petites quantités : une cuillerée fait environ 5 ml.", "bar.shaker": "Trois parties : le gobelet, le couvercle avec passoire intégrée, et le petit bouchon. Secoue avec le bouchon ; pour verser, enlève seulement le bouchon.", "bar.muddler": "Le gros bâton. Écrase menthe, citron vert ou fruits au fond du shaker ou du verre pour en tirer le jus. Presse, ne tape pas.",
     "unit.leaf": "{n} feuilles", "unit.dash": "{n} traits", "unit.slice": "{n} rondelles", "unit.wedge": "{n} quartiers",
     "unit.piece": "{n}", "unit.top": "pour compléter", "unit.pinch": "une pincée", "unit.spoon": "{n} cuillères de bar",
     "unit.splash": "un trait"

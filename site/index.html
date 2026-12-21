@@ -17,22 +17,24 @@
 <body>
   <div class="app">
     <header class="top">
-      <a class="logo" href="#/">Shaken &amp; Smitten</a>
-      <label class="pill">
-        <span class="sr" data-t="language">Language</span>
-        <select id="lang">
-          <option value="en">EN</option>
-          <option value="nl">NL</option>
-          <option value="fr">FR</option>
-        </select>
-      </label>
+      <div class="brand">
+        <a class="logo" href="#/">Shaken &amp; Smitten</a>
+        <label class="pill">
+          <span class="sr" data-t="language">Language</span>
+          <select id="lang">
+            <option value="en">EN</option>
+            <option value="nl">NL</option>
+            <option value="fr">FR</option>
+          </select>
+        </label>
+      </div>
+      <nav class="tabs">
+        <a href="#/" data-tab="deck"><span data-t="deck">Swipe</span></a>
+        <a href="#/matches" data-tab="matches"><span data-t="matches">Matches</span><b id="count"></b></a>
+        <a href="#/all" data-tab="all"><span data-t="allTab">All</span></a>
+      </nav>
     </header>
     <main id="view" tabindex="-1"></main>
-    <nav class="tabs">
-      <a href="#/" data-tab="deck"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-deck"/></svg><span data-t="deck">Swipe</span></a>
-      <a href="#/matches" data-tab="matches"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-matches"/></svg><span data-t="matches">Matches</span><b id="count"></b></a>
-      <a href="#/all" data-tab="all"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-all"/></svg><span data-t="allTab">All</span></a>
-    </nav>
   </div>
   <noscript>This site needs JavaScript to deal the cards.</noscript>
 </body>

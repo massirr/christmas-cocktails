@@ -79,6 +79,10 @@ glasses for drink art. Coupe and rocks glass are drawn in the same style. No emo
    - Ranked: name hits first, then ingredient hits, then bio hits.
    - No results: "Not in our deck" + a button to `https://iba-world.com/?s=<words>` (IBA's own search, checked
      to work). Shown under the results too when there are only a few.
+9. **Navigation** (#13, Claude's call): Swipe / Matches / All as text tabs under the site name, pink bar under the
+   current one; nothing pinned to the bottom (it looked like a phone app and covered content).
+10. **Bar set** (`#/bar`, #13): the jigger, bar spoon, shaker and muddler drawn large with one line each. Every amount
+   shows a small jigger drawing with the side to fill in pink (or a bar spoon); profile tools and each step link here.
 
 Hash routes mean the phone's back button and shared links work.
 
@@ -153,6 +157,7 @@ site/                      ← the only folder published to Pages
   js/profile.js            profile overlay
   js/recipe.js             step-by-step screen
   js/lists.js              Matches, All (grouped by base), search results
+  js/bar.js                jigger/spoon drawings next to amounts, the bar set page
   js/search.js             normalise text, match + rank drinks
   data/*.json, img/drinks/*.webp, fonts/*.woff2
 tools/*.test.mjs           CI data, size and logic tests

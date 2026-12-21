@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pickLang, cups, fill, setStrings, t } from '../site/js/i18n.js';
+import { pickLang, cups, pours, tokens, setStrings, t } from '../site/js/i18n.js';
 import { load, swipe, unswipe, undo, secondChance, liked, passed, remaining } from '../site/js/store.js';
 import { parse } from '../site/js/router.js';
 
@@ -20,9 +20,18 @@ test('cups: jigger wording', () => {
   assert.equal(cups(7.5, J, W), '2× bar spoon (≈10 ml)'); // ml shown matches the spoons
 });
 
-test('fill replaces {ml} tokens', () => {
-  assert.equal(fill('Add {50}.', J, W), 'Add big cup (≈50 ml).');
-  assert.equal(fill('No tokens', J, W), 'No tokens');
+test('pours: which drawings an amount needs', () => {
+  assert.deepEqual(pours(50, J), ['big']);
+  assert.deepEqual(pours(60, J), ['big', 'half']);
+  assert.deepEqual(pours(100, J), ['big', 'big']);
+  assert.deepEqual(pours(25, J), ['small']);
+  assert.deepEqual(pours(7.5, J), ['spoon', 'spoon']);
+  assert.deepEqual(pours(150, J), []); // top-ups: no jigger
+});
+
+test('tokens splits steps into text and ml', () => {
+  assert.deepEqual(tokens('Add {50}, then {7.5}.'), ['Add ', 50, ', then ', 7.5, '.']);
+  assert.deepEqual(tokens('No tokens'), ['No tokens']);
 });
 
 test('pickLang', () => {

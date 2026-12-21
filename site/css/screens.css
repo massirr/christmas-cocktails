@@ -18,11 +18,11 @@
 .profile h2 { font-family: Figtree, system-ui, sans-serif; font-weight: 900; font-size: 15px; margin-top: 8px; }
 .profile .bio { margin: 0; font-weight: 600; }
 .ings { list-style: none; padding: 0; margin: 0; border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; }
-.ings li { display: flex; gap: 12px; padding: 9px 12px; background: var(--white); }
+.ings li { display: flex; gap: 8px; padding: 9px 12px; background: var(--white); }
 .ings li + li { border-top: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent); }
-.ings .amt { flex: 0 0 46%; font-weight: 800; }
+.ings .amt { flex: 0 0 34%; font-weight: 800; }
 .ings .amt small { display: block; font-weight: 600; font-size: 13px; opacity: .7; }
-.ings em { font-style: normal; opacity: .65; }
+.ings em { font-style: normal; opacity: .65; white-space: nowrap; }
 .tools li:first-child { background: var(--white); color: var(--ink); }
 .profile .cta { margin-top: 10px; }
 .profile .link { align-self: center; }
@@ -48,7 +48,7 @@
 .stepnav { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; margin: 18px 18px 0; }
 
 /* Lists: Matches and All drinks. */
-.list { padding: 6px 18px 0; display: flex; flex-direction: column; gap: 12px; }
+.list { padding: 18px 18px 0; display: flex; flex-direction: column; gap: 12px; }
 .list h1 { font-size: 34px; }
 .list h2 { font-size: 22px; margin: 14px 0 8px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
@@ -74,3 +74,30 @@
 .empty { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 30px 10px; }
 .empty .glass { width: 90px; }
 .empty p { margin: 0; font-weight: 600; }
+
+/* Jigger / spoon drawings next to amounts, and the "Your bar set" page. */
+.ic.pour { width: 1.5em; height: 1.5em; vertical-align: -.45em; }
+.pours { display: inline-flex; margin-right: 4px; }
+.step .pours:empty { display: none; }
+.ings .pours { flex: 0 0 34px; display: flex; flex-direction: column; margin: 0; }
+.ings .pours .ic { width: 34px; height: 34px; }
+.ings li > span:last-child { min-width: 0; overflow-wrap: break-word; }
+.step .amount { white-space: normal; }
+.step .amount .pours { margin: 0 2px 0 0; }
+.step .amount .ic.pour { width: 1.3em; height: 1.3em; vertical-align: -.35em; }
+.step .link, .toolshead .link { align-self: flex-start; padding: 6px 0; font-size: 15px; }
+.toolshead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.tools li { display: inline-flex; align-items: center; gap: 4px; }
+.tools .ic.pour { width: 18px; height: 18px; vertical-align: 0; }
+.barset { display: flex; flex-direction: column; gap: 14px; padding: 0 0 22px; }
+.barset h1 { margin: 0 20px; font-size: 34px; }
+.barset .intro { margin: -6px 20px 0; font-weight: 600; }
+.tool { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; margin: 0 16px; padding: 14px;
+  border: var(--line); border-radius: 18px; background: var(--white); box-shadow: 3px 3px 0 var(--ink); }
+.tool h2 { font-size: 22px; }
+.tool p { margin: 4px 0 0; }
+.tool .ic.big { width: 76px; height: 76px; }
+.tool:first-of-type { grid-template-columns: 1fr; }
+.tool .sizes { display: flex; justify-content: space-around; gap: 8px; }
+.tool figure { margin: 0; text-align: center; font-weight: 800; font-size: 14px; }
+.tool figcaption small { display: block; font-weight: 600; opacity: .7; }
