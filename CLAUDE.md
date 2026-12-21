@@ -26,5 +26,6 @@ for the tools Koze owns (Ruhhy 6-piece bartender set). Inspiration: *De Cocktail
 | Need | Look in |
 |---|---|
 | Current state, next steps | `docs/handover.md` |
+| Design (approved) and build plan | `docs/design.md`, `docs/plan.md` |
 | Specs (active / finished) | `docs/specs/`, `docs/specs/done/` |
 | Kept mockups and what was decided on each | `docs/mockups/README.md` |

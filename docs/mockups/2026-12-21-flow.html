@@ -1,0 +1,94 @@
+<style>
+  .flow{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;margin:10px 0 26px}
+  .ph{width:200px;height:400px;border-radius:28px;border:6px solid #2b1030;background:#fff0f6;position:relative;overflow:hidden;font-family:system-ui;color:#2b1030;flex:none}
+  .ph .top{display:flex;justify-content:space-between;padding:10px 12px 4px;font-size:11px;font-weight:700}
+  .ph .lang{background:#fff;border-radius:10px;padding:1px 6px;font-size:10px}
+  .crd{margin:6px 12px;height:225px;border-radius:18px;background:linear-gradient(160deg,#ff5fa2,#ffb347);color:#fff;padding:10px;position:relative;box-shadow:0 6px 14px #ff5fa255}
+  .crd .emoji{font-size:64px;text-align:center;margin-top:18px}
+  .crd .nm{position:absolute;bottom:30px;left:10px;font-weight:800;font-size:17px}
+  .crd .bio{position:absolute;bottom:10px;left:10px;font-size:10px;opacity:.95}
+  .crd .badge{position:absolute;top:8px;right:8px;background:#fff;color:#16a34a;border-radius:8px;font-size:9px;padding:1px 5px;font-weight:800}
+  .btns{display:flex;justify-content:center;gap:12px;margin-top:8px}
+  .b{width:38px;height:38px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 2px 6px #0002}
+  .b.sm{width:30px;height:30px;font-size:13px;margin-top:4px}
+  .tabs{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#fff;padding:7px 0 9px;font-size:10px;font-weight:700}
+  .tabs .on{color:#e11d74}
+  .arrow{align-self:center;font-size:22px;color:#e11d74}
+  .cap{width:200px;font-size:12px;margin-top:6px;line-height:1.35}
+  .col{display:flex;flex-direction:column}
+  .prof{padding:10px 14px;font-size:11px;line-height:1.5}
+  .prof h4{margin:4px 0;font-size:15px}
+  .chip{display:inline-block;background:#fff;border-radius:9px;padding:1px 7px;margin:2px 2px 0 0;font-size:10px}
+  .cta{position:absolute;bottom:44px;left:14px;right:14px;background:#e11d74;color:#fff;text-align:center;border-radius:14px;padding:8px;font-weight:800;font-size:12px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 12px}
+  .mini{height:58px;border-radius:10px;background:linear-gradient(160deg,#a78bfa,#f472b6);color:#fff;font-size:9px;font-weight:700;padding:4px;display:flex;align-items:flex-end}
+  .mini.p{opacity:.45}
+  .step{margin:14px;background:#fff;border-radius:16px;padding:14px;font-size:13px;line-height:1.4}
+  .dots{text-align:center;font-size:16px;color:#e11d74;letter-spacing:3px}
+  .long{padding:10px 14px;font-size:10.5px;line-height:1.45}
+  .long ol{padding-left:16px;margin:4px 0}
+</style>
+
+<h2>What happens when a guest uses it</h2>
+<p class="subtitle">Answers to your two questions: "how do I get a card back after swiping left?" and "what happens when I pick a card?"</p>
+
+<h3>1 · The swipe → pick flow (my proposal)</h3>
+<div class="flow">
+  <div class="col"><div class="ph">
+    <div class="top"><span>🍸 Cocktail Date</span><span class="lang">EN ▾</span></div>
+    <div class="crd"><span class="badge">0%</span><div class="emoji">🍓</div><div class="nm">Virgin Mojito</div><div class="bio">Fresh, minty, never lets you down</div></div>
+    <div class="btns"><div class="b sm">↩</div><div class="b">✕</div><div class="b">♥</div></div>
+    <div class="tabs"><span class="on">Swipe</span><span>Matches ♥ 3</span><span>All</span></div>
+  </div><div class="cap"><b>Swipe deck.</b> ✕ / swipe left = pass. ♥ / swipe right = match. <b>↩ undoes the last swipe</b>, so a mistake is never lost.</div></div>
+
+  <div class="arrow">→</div>
+
+  <div class="col"><div class="ph">
+    <div class="top"><span>‹ back</span><span class="lang">EN ▾</span></div>
+    <div class="prof"><div style="font-size:44px;text-align:center">🍹</div><h4>Margarita</h4>
+      "Salty on the outside, sweet inside."<br><br>
+      <b>Strength</b> ●●○ · <b>Taste</b> sour, fresh<br>
+      <b>Needs</b><br><span class="chip">tequila</span><span class="chip">lime</span><span class="chip">triple sec</span><br>
+      <b>Tools</b><br><span class="chip">shaker</span><span class="chip">jigger</span><span class="chip">strainer</span></div>
+    <div class="cta">Let's make it 💋</div>
+    <div class="tabs"><span>Swipe</span><span class="on">Matches ♥ 3</span><span>All</span></div>
+  </div><div class="cap"><b>Tap a card = its profile</b> opens over the deck (like a dating profile). Back closes it, the deck stays where it was.</div></div>
+
+  <div class="arrow">→</div>
+
+  <div class="col"><div class="ph">
+    <div class="top"><span>‹ back</span><span>Matches</span></div>
+    <div class="grid"><div class="mini">Margarita ♥</div><div class="mini">Mojito ♥</div><div class="mini">Virgin Mojito ♥</div></div>
+    <div class="top" style="margin-top:6px"><span>All 24</span><span style="font-weight:400">passed ones faded</span></div>
+    <div class="grid"><div class="mini">Negroni</div><div class="mini p">Espresso Martini</div><div class="mini p">Cosmo</div><div class="mini">Hugo</div></div>
+    <div class="tabs"><span>Swipe</span><span class="on">Matches ♥ 3</span><span>All</span></div>
+  </div><div class="cap"><b>Getting a card back:</b> <b>Matches</b> keeps every ♥ (saved on the phone, survives closing the browser). <b>All</b> shows every card, passed ones faded, tap to reopen. At the end of the deck: "Give the 12 you passed a second chance?"</div></div>
+</div>
+
+<h3>2 · After "Let's make it": which recipe screen?</h3>
+<div class="options">
+  <div class="option" data-choice="steps" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content" style="display:flex;gap:16px;align-items:flex-start">
+      <div class="ph" style="height:300px">
+        <div class="top"><span>‹ Margarita</span><span>2 / 5</span></div>
+        <div class="step"><b>🥃 Jigger</b><br>Pour <b>50 ml tequila</b> into the shaker.<br><br><span style="font-size:11px;opacity:.7">The big side of the jigger = 50 ml</span></div>
+        <div class="dots">●●○○○</div>
+        <div class="cta" style="bottom:14px">Next →</div>
+      </div>
+      <div><h3>One step per screen</h3><p>Big text, one action at a time, swipe or tap Next. Easy with sticky hands and a glass in the other hand. A "show all" link gives the full list.</p></div>
+    </div>
+  </div>
+  <div class="option" data-choice="list" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content" style="display:flex;gap:16px;align-items:flex-start">
+      <div class="ph" style="height:300px">
+        <div class="top"><span>‹ Margarita</span><span></span></div>
+        <div class="long"><b>You need</b>: 50 ml tequila · 25 ml lime · 20 ml triple sec · ice · salt<br><b>Tools</b>: shaker, jigger, strainer
+          <ol><li>Salt the rim of the glass.</li><li>Fill the shaker with ice.</li><li>Jigger in tequila, lime, triple sec.</li><li>Shake hard 15 s.</li><li>Strain into the glass.</li></ol></div>
+      </div>
+      <div><h3>One scrolling page</h3><p>Everything at once, like the back of a recipe card. Faster to read, harder to follow mid-pour on a small screen.</p></div>
+    </div>
+  </div>
+</div>
+<p class="subtitle">My pick: <b>A</b>, because guests read it while mixing. Colours, name and emoji are placeholders; the look comes next.</p>

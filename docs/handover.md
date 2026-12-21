@@ -1,14 +1,15 @@
 # Handover — current state
 
-2026-12-21 · Project set up: spec flow, reviewer agent, CI (spec check), PR-only `main`. No site code yet.
+2026-12-21 · Design approved. Building starts (Part 1 of [`plan.md`](plan.md)).
 
 ## State
-- Brainstorm in progress. Decided so far (Koze): general party site, not personal; bright, playful colours;
-  EN / NL / FR; dating-app style swipe deck; cocktails + mocktails; instructions for the Ruhhy 6-piece set;
-  no accounts or database; deployed by GitHub Actions only.
-- Open: what happens after a left swipe (getting a card back), what tapping a card opens, which tools are in
-  the set exactly, which bottles Koze will have.
+- Design: [`design.md`](design.md) (approved by Koze). Plan: [`plan.md`](plan.md), 5 parts = 5 issues.
+- Mockups kept with decisions: [`mockups/README.md`](mockups/README.md).
+- No host bottle list: every drink is in the deck, guests judge from the profile; search in All with an
+  IBA fallback.
+- Jigger sizes are assumed 25/50 ml (`site/data/settings.json`) until Koze measures the cups.
 
 ## Next steps
-1. Mockups of the swipe → pick → recipe flow (`docs/mockups/`).
-2. Design doc → first spec(s) → build. Deadline: before the gathering (2026-12-24).
+1. Part 1: shell + swipe deck + Pages deploy.
+2. Part 2: profile + step-by-step recipe. 3. Matches/All/search. 4. All drinks in batches. 5. QR + phone check.
+Deadline: live before 2026-12-24 evening.
