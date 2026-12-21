@@ -34,6 +34,7 @@ const bin = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS
   '/usr/bin/chromium', '/usr/bin/chromium-browser'].find(p => p && existsSync(p));
 if (!bin) stop(2, 'No Chrome found. Set CHROME=/path/to/chrome.');
 chrome = spawn(bin, ['--headless=new', '--remote-debugging-port=0', '--no-first-run', '--hide-scrollbars',
+  '--disable-ipc-flooding-protection', // else Chrome drops most of the sweep's ~2000 page changes per language
   `--user-data-dir=${mkdtempSync(join(tmpdir(), 'ui-check-'))}`, ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank']);
 const browserWs = await new Promise((ok, fail) => {
   let log = '';

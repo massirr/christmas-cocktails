@@ -24,6 +24,7 @@ width to see it (Playwright: resize, navigate to `http://127.0.0.1:<port>/#<page
 | `i-x sticks out of its .box` | Icon box bigger than its chip/button, or the chip is split across lines. Make the box `inline-flex` (one piece), size the icon in `em`, give tall narrow drawings a narrow `viewBox`. |
 | `"word" is split across two lines` | `overflow-wrap: break-word/anywhere` with `min-width: 0`, or a column too narrow. Remove the forced break; let the column grow (`fit-content()`), or give a little more room at `max-width: 380px`. Never `hyphens`. |
 | `… goes past the screen edge` | Something can't shrink: `white-space: nowrap`, non-breaking spaces (`tidy()`), a fixed width, or a grid track with a large min-content. Let it wrap between words. |
+| `icon buttons in a row are unevenly spaced` | Each button sits in a column as wide as its label, so a long word ("Ongedaan maken") pushes it aside. Use equal grid columns (`repeat(3, minmax(0, 112px))`) and let labels wrap between words. |
 | `… is cut off by .box` | A box with `overflow: hidden/clip` is too small, or there's no room for the button's shadow (5px). Add padding below (`main` keeps 28px) or use `auto` grid columns for buttons. |
 
 ## Rules that keep it green
@@ -31,5 +32,9 @@ width to see it (Playwright: resize, navigate to `http://127.0.0.1:<port>/#<page
 - One tag = one box (`inline-flex`); punctuation never starts a line on its own.
 - Every symbol is centred in its `viewBox`; icons side by side get the same box size.
 - New screens: add their route to the `pages` list in `tools/ui-sweep.js`.
+
+The sweep waits for each page's own `hashchange` before measuring, and Chrome runs with
+`--disable-ipc-flooding-protection`: without both, Chrome drops most of the ~2000 fast page changes and the check
+silently measures stale pages. Keep both if you touch the runner.
 
 If a finding is truly fine (rare), change the sweep's rule, with a comment saying why. Don't ignore it.
