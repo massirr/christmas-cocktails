@@ -6,18 +6,15 @@ const ART = { big: 'j-big', small: 'j-small', half: 'j-half', spoon: 't-spoon' }
 export const TOOL_ART = { jigger: 'j-big', spoon: 't-spoon', shaker: 't-shaker', muddler: 't-muddler' };
 
 // The jigger drawings for one amount (none for top-ups); the words next to them carry the meaning.
-export const pourArt = (ml, jigger) => h('span', { class: 'pours' }, pours(ml, jigger).map(k => icon(ART[k], 'ic pour')));
+export const pourArt = (ml, jigger) => h('span', { class: 'pours' }, pours(ml, jigger).map(k => icon(ART[k], `ic pour ${k === 'spoon' ? 'wide' : 'tall'}`)));
 
 // A recipe step as a short list; each {ml} becomes a chip: jigger drawing + "small cup (≈25 ml)".
 export const stepList = (text, jigger) => h('ul', { class: 'lines' }, lines(text).map(line => h('li', {},
-  tokens(line).map(x => typeof x === 'string' ? x
+  tokens(line.replace(/\}\.$/, '}')).map(x => typeof x === 'string' ? x
     : amountChip(pourArt(x, jigger), tidy(cups(x, jigger, words())))))));
 
-// The drawing and the first words stay on one line; the amount may only wrap before "+" or "(≈ … ml)".
-const amountChip = (art, text) => {
-  const [first, ...rest] = text.split(/(?= \+ | \()/);
-  return h('span', { class: 'amount' }, h('span', { class: 'nw' }, art, first), ...rest);
-};
+// One white tag that never tears across lines: drawings on the left, words on the right (wrapping inside if needed).
+const amountChip = (art, text) => h('span', { class: 'amount' }, art, h('span', {}, text));
 
 function tool(art, title, text) {
   return h('section', { class: 'tool' },

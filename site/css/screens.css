@@ -26,10 +26,13 @@
 .profile h1 { font-size: clamp(32px, 9vw, 42px); }
 .profile h2 { font-family: Figtree, system-ui, sans-serif; font-weight: 900; font-size: 15px; margin-top: 8px; }
 .profile .bio { margin: 0; font-weight: 600; }
-.ings { list-style: none; padding: 0; margin: 0; border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; }
-.ings li { display: flex; gap: 8px; padding: 9px 12px; background: var(--white); }
+.ings {
+  list-style: none; padding: 0; margin: 0; border: 2px solid var(--ink); border-radius: 14px; overflow: hidden;
+  display: grid; grid-template-columns: auto fit-content(46%) 1fr; /* every row shares the same three columns */
+}
+.ings li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: 10px; padding: 9px 12px; background: var(--white); }
 .ings li + li { border-top: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent); }
-.ings .amt { flex: 0 0 34%; font-weight: 800; }
+.ings .amt { font-weight: 800; }
 .ings .amt small { display: block; font-weight: 600; font-size: 13px; opacity: .7; }
 .ings em { font-style: normal; opacity: .65; white-space: nowrap; }
 .tools li:first-child { background: var(--white); color: var(--ink); }
@@ -102,16 +105,22 @@
 .ic.pour { width: 1.5em; height: 1.5em; vertical-align: -.45em; }
 .pours { display: inline-flex; margin-right: 4px; }
 .step .pours:empty { display: none; }
-.ings .pours { flex: 0 0 34px; display: flex; flex-direction: column; margin: 0; }
-.ings .pours .ic { width: 34px; height: 34px; }
-.ings li > span:last-child { min-width: 0; overflow-wrap: break-word; }
-.step .amount {
-  font-weight: 800; background: var(--white); border: 2px solid var(--ink); border-radius: 10px; padding: 0 6px;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+.ings .pours { display: flex; flex-direction: column; align-items: center; margin: 0; }
+.ings .pours .ic { width: 17px; height: 34px; }
+.ings .pours .ic.wide { width: 34px; }
+/* Small phones: a little less padding so long Dutch compounds (pompelmoesfrisdrank) fit whole next to the amount. */
+@media (max-width: 380px) {
+  .profile { margin-inline: 8px; }
+  .profile .body { padding-inline: 14px; }
+  .ings li { padding-inline: 8px; column-gap: 8px; font-size: 16px; }
 }
-.step .amount .nw { white-space: nowrap; }
-.step .amount .pours { margin: 0 2px 0 0; }
-.step .amount .ic.pour { width: 1.3em; height: 1.3em; vertical-align: -.35em; }
+.step .amount {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%; vertical-align: middle; line-height: 1.25;
+  font-weight: 800; background: var(--white); border: 2px solid var(--ink); border-radius: 10px; padding: 3px 10px 3px 6px;
+}
+.step .amount .pours { display: flex; gap: 2px; margin: 0; flex: none; }
+.step .amount .ic.pour { width: .8em; height: 1.6em; }
+.step .amount .ic.pour.wide { width: 1.6em; }
 .step .link, .toolshead .link { align-self: flex-start; padding: 6px 0; font-size: 15px; }
 .toolshead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .tools li { display: inline-flex; align-items: center; gap: 4px; }
