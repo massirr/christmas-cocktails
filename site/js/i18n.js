@@ -18,7 +18,7 @@ export const words = () => ({ big: t('cup.big'), small: t('cup.small'), half: t(
 export function cups(ml, jigger, w) {
   const about = ` (≈${ml} ml)`;
   if (ml > 100) return `≈${ml} ml`; // top-ups: nobody pours 150 ml with a jigger
-  if (ml <= 10) return `${Math.max(1, Math.round(ml / 5))}× ${w.spoon}${about}`;
+  if (ml <= 10) { const n = Math.max(1, Math.round(ml / 5)); return `${n}× ${w.spoon} (≈${n * 5} ml)`; } // shown ml = what the spoons hold
   let best;
   for (let b = 0; b <= 4; b++) for (let s = 0; s <= 1; s++) for (let h = 0; h <= 1; h++) {
     if (!b && !s && !h) continue;
