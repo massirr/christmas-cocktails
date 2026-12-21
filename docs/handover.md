@@ -7,6 +7,7 @@ Since then (#13): tool drawings next to every amount, a "Your bar set" page (`#/
 and deploy-stamped file URLs so phones never mix old and new files.
 (#19): CI layout check in headless Chrome (`node tools/ui-check.mjs`, skill `ui-check`): icons level, no split
 words, nothing cut off, every screen × en/nl/fr × 320/390 px.
+(#22): pastel Christmas trees drifting behind every page, with parallax when scrolling.
 
 ## State
 - Design: [`design.md`](design.md) (approved by Koze). Plan: [`plan.md`](plan.md), 5 parts = 5 issues.

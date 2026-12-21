@@ -43,7 +43,7 @@ async () => {
     const drawn = [];
     for (const svg of root.querySelectorAll('svg')) {
       const id = svg.querySelector('use')?.getAttribute('href')?.split('#')[1];
-      if (!id || !art[id] || !visible(svg) || svg.closest('.card[aria-hidden="true"]')) continue;
+      if (!id || !art[id] || !visible(svg) || svg.closest('.card[aria-hidden="true"], .trees')) continue;
       const r = svg.getBoundingClientRect(), { box: [vx, vy, vw, vh], bb } = art[id];
       const k = Math.min(r.width / vw, r.height / vh);
       const cx = r.left + (r.width - vw * k) / 2 + (bb.x + bb.width / 2 - vx) * k;
@@ -63,7 +63,7 @@ async () => {
     // 2. Words split across two lines (a break at a hyphen or slash is fine).
     const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n; (n = walk.nextNode());) {
-      if (!n.parentElement || !visible(n.parentElement) || n.parentElement.closest('.card[aria-hidden="true"], .sr')) continue;
+      if (!n.parentElement || !visible(n.parentElement) || n.parentElement.closest('.card[aria-hidden="true"], .trees, .sr')) continue;
       for (const m of n.textContent.matchAll(/[^\s\-/–]{2,}/gu)) {
         const range = document.createRange(); range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
         const lines = new Set([...range.getClientRects()].filter(x => x.width > 0).map(x => Math.round(x.top)));
@@ -72,7 +72,7 @@ async () => {
     }
     // 3. Anything past the screen edge, and buttons or links cut by a box that hides overflow.
     for (const el of root.querySelectorAll('*')) {
-      if (!visible(el) || el.closest('.card[aria-hidden="true"], .sr, svg')) continue;
+      if (!visible(el) || el.closest('.card[aria-hidden="true"], .trees, .sr, svg')) continue;
       const r = el.getBoundingClientRect();
       const name = `${el.tagName.toLowerCase()}${el.classList[0] ? '.' + el.classList[0] : ''} "${el.textContent.trim().slice(0, 24)}"`;
       if (r.right > W + 1 || r.left < -1) add(`${name} goes past the screen edge`);

@@ -8,6 +8,7 @@ import { renderStep } from './recipe.js?v=dev';
 import { renderMatches, renderAll } from './lists.js?v=dev';
 import { renderBar } from './bar.js?v=dev';
 import './menu.js?v=dev';
+import { trees } from './trees.js?v=dev';
 
 // no-cache: always ask the server whether the drinks changed (it answers 304 when they didn't).
 const get = f => fetch(`data/${f}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
@@ -19,6 +20,7 @@ if (!data) {
 const [drinks, ui, ingredients, settings] = data;
 const byId = Object.fromEntries(drinks.map(d => [d.id, d]));
 const view = document.getElementById('view');
+trees(document.querySelector('.trees'));
 const langButtons = document.querySelectorAll('[data-lang]');
 
 let state = load();

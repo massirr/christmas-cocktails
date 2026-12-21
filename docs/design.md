@@ -89,6 +89,10 @@ glasses for drink art. Coupe and rocks glass are drawn in the same style. No emo
 
 Hash routes mean the phone's back button and shared links work.
 
+**Christmas trees** (#22): pastel trees drift down behind every page like snow (slow fall, sway, slight rock, no
+spin) on a fixed layer; scrolling moves them slower than the page (parallax, bigger trees more). Taps go through them;
+with "reduce motion" they stand still. On desktop they float on the pink page around the card. `js/trees.js`.
+
 **Fresh files** (#15): every CSS/JS/sprite URL carries `?v=dev`; the deploy replaces it with the commit, so a phone
 never mixes an old cached file with a new page. Data is fetched with `cache: 'no-cache'`.
 
@@ -164,6 +168,7 @@ site/                      ← the only folder published to Pages
   js/recipe.js             step-by-step screen
   js/lists.js              Matches, All (grouped by base), search results
   js/bar.js                jigger/spoon drawings next to amounts, step lists, the bar set page
+  js/trees.js              background trees: fall, sway, parallax
   js/menu.js               the ☰ menu: open, close on choice / Esc / outside tap
   js/search.js             normalise text, match + rank drinks
   data/*.json, img/drinks/*.webp, fonts/*.woff2
