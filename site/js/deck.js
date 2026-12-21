@@ -1,5 +1,5 @@
 // The swipe deck: a fanned stack, drag or buttons or arrow keys, undo, and the end-of-deck screen.
-import { h, icon, glass, reduced } from './dom.js';
+import { h, icon, glass, reduced, onKeys } from './dom.js';
 import { t, getLang } from './i18n.js';
 
 export const chips = d => h('ul', { class: 'chips' },
@@ -56,13 +56,12 @@ export function renderDeck(root, left, on) {
       btn('like', 'heart', 'like', () => fly(true))),
     h('p', { class: 'hint' }, t('hint')));
 
-  document.onkeydown = e => {
-    if (e.target.closest?.('input, select, textarea')) return;
+  onKeys(e => {
     if (e.key === 'ArrowRight') fly(true);
     else if (e.key === 'ArrowLeft') fly(false);
     else if (e.key === 'Enter' && e.target === top) on.open(top3[0].id);
     else if ((e.metaKey || e.ctrlKey) && e.key === 'z' && on.canUndo && !busy) on.undo();
-  };
+  });
 }
 
 // Pointer drag (touch and mouse share one code path). Past a third of the card width = a swipe.

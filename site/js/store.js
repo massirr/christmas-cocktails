@@ -15,6 +15,7 @@ export function save(s) {
 }
 
 export const swipe = (s, id, like) => ({ ...s, swipes: [...s.swipes.filter(x => x.id !== id), { id, like }] });
+export const unswipe = (s, id) => ({ ...s, swipes: s.swipes.filter(x => x.id !== id) });
 export const undo = s => ({ ...s, swipes: s.swipes.slice(0, -1) });
 export const secondChance = s => ({ ...s, swipes: s.swipes.filter(x => x.like) });
 export const liked = s => s.swipes.filter(x => x.like).map(x => x.id).reverse();

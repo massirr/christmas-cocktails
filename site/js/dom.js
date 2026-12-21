@@ -23,4 +23,6 @@ export function icon(name, cls = 'ic') {
 }
 
 export const glass = d => icon('g-' + d.glass, 'glass');
+// One keyboard handler per screen; typing in a field or using the language menu never triggers it.
+export const onKeys = fn => { document.onkeydown = e => { if (!e.target.closest?.('input, select, textarea')) fn(e); }; };
 export const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

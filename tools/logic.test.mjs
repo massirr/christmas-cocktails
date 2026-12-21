@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { pickLang, cups, fill, setStrings, t } from '../site/js/i18n.js';
-import { load, swipe, undo, secondChance, liked, passed, remaining } from '../site/js/store.js';
+import { load, swipe, unswipe, undo, secondChance, liked, passed, remaining } from '../site/js/store.js';
 import { parse } from '../site/js/router.js';
 
 const J = { small: 25, big: 50 };
@@ -41,6 +41,7 @@ test('swipe, undo, second chance', () => {
   s = swipe(s, 'a', true); s = swipe(s, 'b', false); s = swipe(s, 'c', true);
   assert.deepEqual(liked(s), ['c', 'a']);
   assert.deepEqual(passed(s), ['b']);
+  assert.deepEqual(liked(unswipe(s, 'c')), ['a']);
   s = undo(s);
   assert.deepEqual(liked(s), ['a']);
   s = secondChance(s);

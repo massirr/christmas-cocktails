@@ -1,8 +1,10 @@
 // Entry point: loads the data, keeps the guest's state, and draws the screen the URL asks for.
 import { pickLang, setStrings, t, getLang } from './i18n.js';
-import { load, save, swipe, undo, secondChance, liked, passed, remaining } from './store.js';
+import { load, save, swipe, unswipe, undo, secondChance, liked, passed, remaining } from './store.js';
 import { parse } from './router.js';
 import { renderDeck } from './deck.js';
+import { renderProfile } from './profile.js';
+import { renderStep } from './recipe.js';
 
 const get = f => fetch(`data/${f}.json`).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
 const data = await Promise.all(['drinks', 'ui', 'ingredients', 'settings'].map(get)).catch(() => null);
@@ -35,8 +37,14 @@ const ctx = {
   drinks, byId, ingredients, settings,
   get state() { return state; },
   ingName: key => ingredients[key]?.[getLang()] ?? key,
-  like: id => set(swipe(state, id, true)),
+  isLiked: id => state.swipes.some(x => x.id === id && x.like),
+  toggleLike: id => {
+    set(ctx.isLiked(id) ? unswipe(state, id) : swipe(state, id, true));
+    view.querySelector('[aria-pressed], .step.done .cta')?.focus(); // keep keyboard focus after the redraw
+  },
+  backTo: () => lastList,
 };
+let lastList = '#/'; // where "close" on a profile goes: the deck, Matches or All (with its search)
 
 function render() {
   const r = parse(location.hash);
@@ -47,8 +55,11 @@ function render() {
   view.replaceChildren();
   document.onkeydown = null;
   view.className = 'view-' + r.view;
-  // ponytail: profile, recipe and lists arrive in Parts 2–3; until then every route shows the deck.
-  if (r.view === 'drink' && !d) return void (location.hash = '#/');
+  if (r.id && !d) return void (location.hash = '#/'); // a shared link to a drink that no longer exists
+  if (r.view === 'drink') return renderProfile(view, d, ctx);
+  if (r.view === 'step') return renderStep(view, d, r.n, ctx);
+  lastList = location.hash || '#/';
+  // ponytail: Matches and All arrive in Part 3; until then they show the deck.
   renderDeck(view, remaining(drinks, state), {
     swipe: (id, like) => set(swipe(state, id, like)),
     undo: () => set(undo(state)),
@@ -60,5 +71,5 @@ function render() {
 }
 
 langSelect.addEventListener('change', () => setLang(langSelect.value));
-addEventListener('hashchange', () => { render(); view.focus({ preventScroll: true }); });
+addEventListener('hashchange', () => { render(); scrollTo(0, 0); view.focus({ preventScroll: true }); });
 setLang(pickLang(state.lang, navigator.languages?.length ? navigator.languages : [navigator.language || 'en']));
