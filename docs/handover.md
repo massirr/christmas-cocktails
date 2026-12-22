@@ -1,7 +1,7 @@
 # Handover — current state
 
-2026-12-21 · All 5 parts done (#2–#6). Live: https://massirr.github.io/christmas-cocktails/ with 133 drinks in EN/NL/FR.
-QR code to print: [`party/qr-code.png`](party/qr-code.png).
+2026-12-21 · All 5 parts done (#2–#6). Live: https://cocktails.irakozedarlo.be/ (custom domain, HTTPS enforced; the old github.io URL redirects) with
+133 drinks in EN/NL/FR. QR code to print: [`party/qr-code.png`](party/qr-code.png) (points at the domain since 2026-12-22).
 Since then (#13): tool drawings next to every amount, a "Your bar set" page (`#/bar`).
 (#15): ☰ menu (pages + languages), labelled swipe buttons, remove from Matches, steps as lists, credit behind ⓘ,
 and deploy-stamped file URLs so phones never mix old and new files.
