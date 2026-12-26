@@ -60,6 +60,7 @@ export function renderAll(root, q, ctx) {
     h('h1', {}, t('all')),
     h('label', { class: 'search', for: 'q' }, icon('search'), h('span', { class: 'sr' }, t('searchLabel')), input),
     h('p', { class: 'searchhint', 'aria-hidden': 'true' }, t('searchLabel')),
+    h('p', { class: 'searchhint', 'aria-hidden': 'true' }, t('fadedHint')), // screen readers hear passedNote on each tile
     results));
   show(q);
 }
